@@ -1,0 +1,69 @@
+// Prueba la APK depurable en un Android conectado por adb, manejando el WebView con el protocolo de Chrome.
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+const apk = process.argv[2], PK = 'io.github.regiraem20.enhebra';
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 26 });
+const sh = c => adb('shell', c), espera = ms => new Promise(r => setTimeout(r, ms));
+let fallos = 0;
+const di = (ok, que, x = '') => { if (!ok) fallos++; console.log(`::${ok ? 'notice' : 'error'} title=${ok ? 'bien' : 'FALLO'}::${que}${x === '' ? '' : ' | ' + String(x).replace(/\s+/g, ' ').slice(0, 600)}`); };
+const hasta = async (f, s = 20) => { for (let i = 0; i < s * 2; i++) { try { const r = await f(); if (r) return r; } catch {} await espera(500); } return null; };
+const prueba = async (que, f) => { try { const r = await f(); di(!!(r?.ok ?? r), que, r?.x ?? ''); } catch (e) { di(false, que, e.message); } };
+const arriba = () => (sh('dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/) || [''])[0];
+const foto = n => { try { writeFileSync(`fotos/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 })); } catch {} };
+const atras = () => sh('input keyevent 4');
+
+let ws, n = 0;
+async function abre() {
+  sh(`am start -W -n ${PK}/.MainActivity`);
+  const pid = await hasta(() => sh(`pidof ${PK}`).trim());
+  await hasta(() => sh('cat /proc/net/unix').includes(`webview_devtools_remote_${pid}`));
+  adb('forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`);
+  const p = await hasta(async () => (await (await fetch('http://127.0.0.1:9222/json')).json()).find(x => x.type === 'page' && x.url.includes('enhebra')));
+  if (!p) throw new Error('No aparece la página de la app');
+  ws?.close(); ws = new WebSocket(p.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  await hasta(() => js(`document.readyState==='complete'&&!!document.querySelector('#main')?.children.length`));
+}
+const js = (expression) => new Promise((r, j) => {
+  const id = ++n, t = setTimeout(() => j(new Error('sin respuesta: ' + expression.slice(0, 80))), 40000);
+  const f = m => { const d = JSON.parse(m.data); if (d.id !== id) return; clearTimeout(t); ws.removeEventListener('message', f);
+    const e = d.result?.exceptionDetails; e ? j(new Error(e.exception?.description || e.text)) : r(d.result.result.value); };
+  ws.addEventListener('message', f);
+  ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
+});
+const nodo = async re => hasta(() => { sh('uiautomator dump /sdcard/v.xml'); const x = sh('cat /sdcard/v.xml');
+  for (const m of x.matchAll(/<node [^>]*>/g)) if (re.test(m[0])) { const b = m[0].match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number); return [(b[0] + b[2]) >> 1, (b[1] + b[3]) >> 1]; } }, 15);
+
+adb('install', '-r', apk);
+sh('logcat -c');
+await prueba('la app abre y carga la web de dentro', async () => { await abre(); const x = await js(`location.href+' '+ENHEBRA_APP+' '+document.title+' nav:'+document.querySelectorAll('#nav button').length+' '+innerWidth+'x'+innerHeight+' '+navigator.userAgent.match(/Chrome\\S+/)`); return { ok: /enhebra\/ android .*nav:[1-9]/.test(x), x }; });
+await espera(1500); foto('1-inicio');
+await prueba('tipografías propias cargadas', () => js(`document.fonts.ready.then(()=>document.fonts.size>0&&[...document.fonts].some(f=>f.status==='loaded'))`));
+await prueba('sin web publicada, la actualización falla sin romper nada', async () => { const x = await hasta(() => sh('logcat -d -s Enhebra:I').match(/Enhebra *: .*/)?.[0]); return { ok: !!x, x }; });
+await prueba('las secciones abren sin errores', async () => { const x = await js(`(async()=>{const e=[];addEventListener('error',x=>e.push(x.message));for(const b of document.querySelectorAll('#nav button')){b.click();await new Promise(r=>setTimeout(r,400));if(!document.querySelector('#main').innerText.trim())e.push('vacía '+b.dataset.v)}return e.join(';')||'todas'})()`); return { ok: x === 'todas', x }; });
+
+const copia = () => js(`document.querySelector('[data-v=clases]').click();new Promise(r=>setTimeout(()=>{const b=document.querySelector('[data-a=copiag]');b?.click();r(!!b)},700))`);
+await js(`localStorage.setItem('enhebra:prueba-apk','"sigue aquí"')`);
+await prueba('Guardar copia deja el archivo en Descargas', async () => { if (!await copia()) return { ok: false, x: 'no hay botón Guardar copia' };
+  const f = await hasta(() => sh('ls /sdcard/Download/Enhebra').match(/enhebra-copia\S*json/)?.[0]); const t = sh(`cat /sdcard/Download/Enhebra/${f}`); JSON.parse(t); foto('2-copia'); return { ok: true, x: f + ' ' + t.length + ' caracteres' }; });
+await prueba('descargar imagen PNG', async () => { await js(`(async()=>{const c=document.createElement('canvas');c.width=1200;c.height=6000;const g=c.getContext('2d');for(let i=0;i<4000;i++){g.fillStyle='hsl('+i*7+' 60% 60%)';g.fillRect(i*37%1200,i*53%6000,90,90)}const b=await new Promise(r=>c.toBlob(r,'image/png'));await (await claude.use('downloads')).save({filename:'prueba.png',data:b});window.tam=b.size})()`);
+  const tam = await js('window.tam'), x = await hasta(() => { const s = +sh('stat -c %s /sdcard/Download/Enhebra/prueba.png'); return s === tam && s; }); return { ok: !!x, x: `${x} de ${tam} bytes` }; });
+await prueba('Recuperar copia lee el archivo elegido', async () => {
+  const id = await js(`(()=>{const i=document.querySelector('input[type=file]');if(!i)return '';window.leido=null;i.addEventListener('change',()=>i.files[0]?.text().then(t=>window.leido=i.files[0].name+' '+t.length),{capture:true,once:true});i.click();return i.id||'sin id'})()`);
+  if (!id) return { ok: false, x: 'no hay campo de archivo' };
+  const sel = await hasta(() => /documentsui/i.test(arriba())); foto('3-elegir'); if (!sel) return { ok: false, x: arriba() };
+  const p = await nodo(/text="enhebra-copia[^"]*"/); if (!p) return { ok: false, x: 'no se ve la copia en el selector' };
+  sh(`input tap ${p[0]} ${p[1]}`); const x = await hasta(() => js('window.leido')); foto('4-recuperada'); return { ok: !!x, x }; });
+await espera(800); await js(`document.querySelectorAll('dialog[open]').forEach(d=>d.close())`);
+await prueba('las clases siguen tras cerrar la app', async () => { await espera(1500); sh(`am force-stop ${PK}`); await abre(); const x = await js(`localStorage.getItem('enhebra:prueba-apk')`); return { ok: x === '"sigue aquí"', x }; });
+await prueba('las clases siguen tras instalar una APK nueva encima', async () => { adb('install', '-r', apk); await abre(); const x = await js(`localStorage.getItem('enhebra:prueba-apk')`); return { ok: x === '"sigue aquí"', x }; });
+await prueba('imprimir abre la ventana de Android con vista previa', async () => { await js('window.print()'); const x = await hasta(() => /printspooler/.test(arriba())); await espera(4000); foto('5-imprimir'); const y = arriba(); atras(); await hasta(() => arriba().includes(PK)); return { ok: !!x, x: y }; });
+await prueba('copiar texto', async () => { await js(`navigator.clipboard.writeText('hola')`); return true; });
+await prueba('la pantalla no se apaga en clase y después sí', async () => { const f = () => /KEEP_SCREEN_ON/.test(sh(`dumpsys window windows`).split(/(?=Window #)/).find(w => w.includes(PK + '/')) || '');
+  await js(`navigator.wakeLock.request('screen').then(l=>{window.l=l})`); const si = await hasta(f, 5); await js('l.release()'); const no = await hasta(() => !f(), 5); return { ok: !!si && !!no, x: `${!!si} ${!!no}` }; });
+await prueba('voz: la frase termina y avisa', async () => { const x = await js(`new Promise(r=>{const u=new SpeechSynthesisUtterance('Inhala');u.lang='es-ES';u.onend=()=>r('end');u.onerror=e=>r('error '+e.error);speechSynthesis.speak(u);setTimeout(()=>r('nada'),30000)})`); return { ok: x !== 'nada', x: x + ' voces:' + await js('speechSynthesis.getVoices().length') }; });
+await prueba('Atrás cierra una ventana abierta', async () => { await js(`document.querySelector('[data-v=posturas]').click();new Promise(r=>setTimeout(()=>{dlg.showModal();r()},500))`); atras(); await espera(1200); const x = await js(`document.querySelectorAll('dialog[open]').length`); return { ok: x === 0 && arriba().includes(PK), x }; });
+await prueba('Atrás en la pantalla principal no cierra la app', async () => { const pid = sh(`pidof ${PK}`); atras(); const x = await hasta(() => !arriba().includes(PK)); return { ok: x && sh(`pidof ${PK}`) === pid }; });
+await prueba('los enlaces externos salen de la app', async () => { sh(`am start -W -n ${PK}/.MainActivity`); await js(`(()=>{const a=document.createElement('a');a.href='https://example.com/';a.target='_blank';document.body.append(a);a.click()})()`); const x = await hasta(() => !arriba().includes(PK), 10), u = await js('location.href'); return { ok: !!x && u.includes('enhebra'), x: arriba() }; });
+await prueba('sin cierres inesperados', () => { const x = sh('logcat -d -b crash'); return { ok: !x.includes(PK), x: x.slice(0, 500) }; });
+ws?.close();
+process.exit(fallos ? 1 : 0);

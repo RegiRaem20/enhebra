@@ -1,0 +1,41 @@
+name: App de Android
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends aapt dalvik-exchange zipalign apksigner
+          curl -sSLf -o "$RUNNER_TEMP/recursos.jar" https://repo1.maven.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
+          curl -sSLf -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" platform-tools emulator "system-images;android-35;google_apis;x86_64" > /dev/null
+      - name: Actualización automática
+        run: |
+          javac -encoding utf8 -cp "$RUNNER_TEMP/json.jar" -d "$RUNNER_TEMP/c" android/java/io/github/regiraem20/enhebra/Contenido.java android/pruebas/PruebaContenido.java
+          java -cp "$RUNNER_TEMP/c:$RUNNER_TEMP/json.jar" io.github.regiraem20.enhebra.PruebaContenido
+      - name: Construir
+        run: python3 android/construye.py --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" --recursos-jar "$RUNNER_TEMP/recursos.jar" --depurable --salida prueba.apk
+      - name: Probar en un Android virtual
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          echo no | avdmanager create avd -n p -k "system-images;android-35;google_apis;x86_64" -d pixel_6
+          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulador.log 2>&1 &
+          timeout 400 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+          sleep 15; adb shell input keyevent 82; mkdir -p fotos
+          node android/pruebas/movil.mjs prueba.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos, path: fotos, if-no-files-found: ignore }
