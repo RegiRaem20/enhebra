@@ -72,7 +72,7 @@ Sube y separa las piernas con cuidado. [8]`,ecoTxt:`Apoya las manos detrás y de
 Ahora, quietas. [5]
 [silencio]
 Siente el calor que queda en el fondo de la cadera. [8]`},
-ciervo:{t:180,eco:60,sos:`Sentada, sentado, dobla una pierna por delante y la otra hacia atrás. Los pies lejos del cuerpo. [8]
+ciervo:{t:180,eco:60,sos:`En el suelo, dobla una pierna por delante y la otra hacia atrás. Los pies lejos del cuerpo. [8]
 Deja caer el peso hacia el lado de la pierna de atrás, hasta donde llegue. [8]
 [silencio]
 Una cadera gira hacia fuera y la otra hacia dentro. Las dos están trabajando. [10]

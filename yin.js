@@ -12,7 +12,7 @@ Quizá la mente ya quiera marcharse. Salúdala y vuelve a la cadera. [8]
 Pregunta al cuerpo si quiere un poco más o un poco menos. Hazle caso. [10]
 [silencio]
 Últimas respiraciones. No añadas nada. [10]
-Apoya las manos, sube la espalda despacio y junta las rodillas con ayuda de las manos. [10]`,ecoTxt:`Túmbate o quédate sentada, sentado, con las piernas sueltas. [6]
+Apoya las manos, sube la espalda despacio y junta las rodillas con ayuda de las manos. [10]`,ecoTxt:`Túmbate o siéntate con las piernas sueltas. [6]
 Nota la cadera. Puede haber calor, pulso o una sensación de anchura. [8]
 [silencio]
 La postura ha terminado y sigue trabajando. [6]`},
