@@ -18,7 +18,7 @@ const DIBUJO=(()=>{
   // Pone la imagen; si no llega, prueba con el paquete y, si tampoco, enseña la figura de reserva
   const pon=async im=>{ if(im.dataset.ok)return; im.dataset.ok=1; const [pj,id,k]=im.dataset.h.split('|'), s=im.closest('svg'), px=s.getBoundingClientRect().width*(window.devicePixelRatio||1);
     const reserva=()=>{ const v=viejas.get(+k); if(!v||!s.isConnected)return; const t=document.createElement('template');t.innerHTML=FIG(...v);const e=t.content.firstElementChild; if(s.classList.contains('esp'))e.classList.add('esp'); s.replaceWith(e) };
-    const ya=vistas.get(pj+'/'+id), chico=px<=350; if(ya&&(chico||!ya.chico))return;
+    const ya=vistas.get(pj+'/'+id), chico=px<=350; if(ya&&(chico||!ya.chico)){ if(!im.getAttribute('href')){im.setAttribute('href',ya.u);im.setAttribute('opacity',1)} return }
     const u=await fuente(pj,id,chico); let i=0;
     im.addEventListener('load',()=>{im.setAttribute('opacity',1);vistas.set(pj+'/'+id,{u:im.getAttribute('href'),chico:chico&&!u.startsWith('blob:')})});
     im.addEventListener('error',async()=>{ if(i++)return reserva(); const P=await trae(pj),x=P&&saca(P,pj,id); if(x)im.setAttribute('href',x);else reserva() });
