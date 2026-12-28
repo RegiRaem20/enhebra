@@ -10,7 +10,7 @@ Sin --clave firma con una clave de prueba: esa APK no sirve para actualizar la d
 """
 import argparse, glob, hashlib, json, os, re, shutil, subprocess, tempfile, zipfile
 
-VERSION, NOMBRE = 2, '1.1'   # subir VERSION en cada APK que se entregue
+VERSION, NOMBRE = 3, '1.2'   # subir VERSION en cada APK que se entregue
 A = os.path.dirname(os.path.abspath(__file__))
 
 def corre(*c): subprocess.run([str(x) for x in c], check=True)

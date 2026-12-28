@@ -54,10 +54,16 @@ public class PruebaContenido {
         byte[] bueno = sitio.get("version.json");
         sitio.put("version.json", indice(sitio)); sitio.put("index.html", b("a medias"));
         ok(falla(c, base) && !c.aplica() && lee(c, "index.html").equals("dos"), "una descarga a medias se descarta");
+        sitio.put("index.html", b("tres")); sitio.put("z.js", b("z")); sitio.put("version.json", indice(sitio)); sitio.remove("z.js"); pedidos.clear();
+        ok(falla(c, base), "se corta a mitad");
+        sitio.put("z.js", b("z"));
+        Contenido otra = new Contenido(d, p, 1);
+        ok(otra.busca(base) && Collections.frequency(pedidos, "index.html") == 1 && Collections.frequency(pedidos, "z.js") == 2, "al reintentar sigue donde se quedó");
+        ok(otra.aplica() && lee(otra, "index.html").equals("tres"), "y usa la versión completa");
         sitio.put("version.json", b("{\"files\":{\"index.html\":\"" + Contenido.sha(b("a medias")) + "\",\"../fuera\":\"" + Contenido.sha(b("x")) + "\"}}"));
         ok(falla(c, base), "rechaza rutas fuera de su carpeta");
         sitio.put("version.json", b("<html>"));
-        ok(falla(c, base) && lee(new Contenido(d, p, 1), "index.html").equals("dos"), "un índice roto no estropea la app");
+        ok(falla(c, base) && lee(new Contenido(d, p, 1), "index.html").equals("tres"), "un índice roto no estropea la app");
         ok(lee(new Contenido(d, p, 2), "index.html").equals("uno"), "una APK nueva usa su propio contenido");
         s.stop(0);
     }

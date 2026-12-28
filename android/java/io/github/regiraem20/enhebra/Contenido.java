@@ -44,7 +44,7 @@ final class Contenido {
         boolean cambia = d == null ? activa != null : !d.equals(activa);
         activa = d;
         File[] fs = raiz.listFiles();
-        if (fs != null) for (File f : fs) if (f.isDirectory() && !f.equals(d)) borra(f);
+        if (fs != null) for (File f : fs) if (f.isDirectory() && !f.equals(d) && !f.getName().equals("tmp")) borra(f);
         return cambia;
     }
 
@@ -68,7 +68,6 @@ final class Contenido {
             JSONObject nuevos = new JSONObject(new String(indice, StandardCharsets.UTF_8)).getJSONObject("files");
             if (!nuevos.has("index.html")) throw new IOException("version.json sin index.html");
             JSONObject viejos = archivosActuales();
-            borra(tmp);
             int total = 0;
             for (Iterator<String> it = nuevos.keys(); it.hasNext(); ) {
                 String ruta = it.next(), h = nuevos.getString(ruta);
@@ -77,11 +76,14 @@ final class Contenido {
                 if (h.equals(viejos.optString(ruta))) {
                     try (InputStream in = abre(ruta)) { b = todo(in, MAX_TOTAL); } catch (IOException ignored) { }
                 }
+                // Lo que ya bajó en un intento anterior que se cortó.
+                if (b == null || !h.equals(sha(b))) try (InputStream in = new FileInputStream(new File(tmp, ruta))) { b = todo(in, MAX_TOTAL); } catch (IOException ignored) { }
                 if (b == null || !h.equals(sha(b))) b = descarga(base + ruta + "?v=" + h.substring(0, 12), MAX_TOTAL);
                 if (!h.equals(sha(b))) throw new IOException("No coincide: " + ruta);
                 if ((total += b.length) > MAX_TOTAL) throw new IOException("Demasiado grande");
                 escribe(new File(tmp, ruta), b);
             }
+            limpia(tmp, "", nuevos);
             escribe(new File(tmp, "version.json"), indice);
             File destino = new File(raiz, "v-" + id);
             borra(destino);
@@ -91,7 +93,6 @@ final class Contenido {
             if (!puntero.renameTo(new File(raiz, "activa"))) throw new IOException("No se pudo activar la versión");
             return true;
         } finally {
-            borra(tmp);
             buscando = false;
         }
     }
@@ -147,6 +148,15 @@ final class Contenido {
     private static String lee(File f) {
         try (InputStream in = new FileInputStream(f)) { return new String(todo(in, 4096), StandardCharsets.UTF_8).trim(); }
         catch (IOException e) { return ""; }
+    }
+
+    /** Quita de un intento anterior lo que ya no forma parte de la versión. */
+    private static void limpia(File d, String base, JSONObject quedan) {
+        File[] fs = d.listFiles();
+        if (fs != null) for (File f : fs) {
+            if (f.isDirectory()) limpia(f, base + f.getName() + "/", quedan);
+            else if (!quedan.has(base + f.getName())) f.delete();
+        }
     }
 
     private static void borraContenido(File d) {
