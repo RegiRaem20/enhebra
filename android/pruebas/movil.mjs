@@ -51,6 +51,7 @@ await prueba('descargar imagen PNG', async () => { await js(`(async()=>{const c=
   const tam = await js('window.tam'), x = await hasta(() => { const s = +sh('stat -c %s /sdcard/Download/Enhebra/prueba.png'); return s === tam && s; }); return { ok: !!x, x: `${x} de ${tam} bytes` }; });
 await prueba('el PDF de una clase se guarda', async () => { const que = await ejemplo('cpdf'); const f = await hasta(() => sh('ls /sdcard/Download/Enhebra').match(/\S+\.pdf/)?.[0]); if (!f) return { ok: false, x: que }; const c = sh(`head -c 8 /sdcard/Download/Enhebra/${f}`); return { ok: c.startsWith('%PDF'), x: f + ' ' + sh(`stat -c %s /sdcard/Download/Enhebra/${f}`) + 'bytes' }; });
 await prueba('Recuperar copia lee el archivo elegido', async () => {
+  await js(`document.querySelector('[data-v=clases]').click();new Promise(r=>setTimeout(r,600))`);
   const id = await js(`(()=>{const i=document.querySelector('input[type=file]');if(!i)return '';window.leido=null;i.addEventListener('change',()=>i.files[0]?.text().then(t=>window.leido=i.files[0].name+' '+t.length),{capture:true,once:true});i.click();return i.id||'sin id'})()`);
   if (!id) return { ok: false, x: 'no hay campo de archivo' };
   const sel = await hasta(() => /documentsui/i.test(arriba())); foto('3-elegir'); if (!sel) return { ok: false, x: arriba() };
@@ -62,8 +63,12 @@ await prueba('las clases siguen tras instalar una APK nueva encima', async () =>
 await prueba('imprimir abre la ventana de Android con vista previa', async () => { await js('window.print()'); const x = await hasta(() => /printspooler/.test(arriba())); await espera(4000); foto('5-imprimir'); const y = arriba(); atras(); await hasta(() => arriba().includes(PK)); return { ok: !!x, x: y }; });
 await prueba('copiar texto', async () => { await js(`navigator.clipboard.writeText('hola')`); return true; });
 await prueba('la pantalla no se apaga en clase y después sí', async () => { const f = () => /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(sh('dumpsys power'));
-  const antes = f();
-  await js(`navigator.wakeLock.request('screen').then(l=>{window.l=l})`); const si = await hasta(f, 5); await js('l.release()'); const no = await hasta(() => !f(), 5); return { ok: !antes && !!si && !!no, x: `antes ${antes}, durante ${!!si}, suelta ${!!no}` + (no ? '' : ' ' + sh('dumpsys power | grep WindowManager')) }; });
+  // Con el depurador conectado, Chrome mantiene la pantalla encendida por su cuenta: se mide desconectado.
+  const mide = async quiere => { ws.close(); await espera(800); const r = await hasta(() => f() === quiere, 6); await abre(); return !!r; };
+  const antes = await mide(false);
+  await js(`navigator.wakeLock.request('screen').then(l=>{window.bloqueo=l})`); const si = await mide(true);
+  await js('bloqueo.release()'); const no = await mide(false);
+  return { ok: antes && si && no, x: `apagable antes ${antes}, encendida en clase ${si}, apagable después ${no}` }; });
 await prueba('voz: la frase termina y avisa', async () => { const x = await js(`new Promise(r=>{const u=new SpeechSynthesisUtterance('Inhala');u.lang='es-ES';u.onend=()=>r('end');u.onerror=e=>r('error '+e.error);speechSynthesis.speak(u);setTimeout(()=>r('nada'),30000)})`); return { ok: x !== 'nada', x: x + ' voces:' + await js('speechSynthesis.getVoices().length') }; });
 await prueba('Atrás cierra una ventana abierta', async () => { await js(`document.querySelector('[data-v=posturas]').click();new Promise(r=>setTimeout(()=>{dlg.showModal();r()},500))`); atras(); await espera(1200); const x = await js(`document.querySelectorAll('dialog[open]').length`); return { ok: x === 0 && arriba().includes(PK), x }; });
 await prueba('Atrás sale de la hoja dibujada y del modo clase', async () => { const v = q => js(`!!document.querySelector('${q}:not([hidden])')`), r = [];
