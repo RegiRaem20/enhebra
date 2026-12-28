@@ -10,7 +10,9 @@ const hasta = async (f, s = 20) => { for (let i = 0; i < s * 2; i++) { try { con
 const prueba = async (que, f) => { try { const r = await f(); di(!!(r?.ok ?? r), que, r?.x ?? ''); } catch (e) { di(false, que, e.message); } };
 const arriba = () => (sh('dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/) || [''])[0];
 const foto = n => { try { writeFileSync(`fotos/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 })); } catch {} };
-const atras = () => sh('input keyevent 4');
+const foco = () => (sh('dumpsys window').match(/mCurrentFocus=.*/g) || []).join(' ');
+const focos = [];
+const atras = () => { focos.push(foco()); sh('input keyevent 4'); };
 
 let ws, n = 0;
 async function abre() {
@@ -71,10 +73,11 @@ await prueba('la pantalla no se apaga en clase y después sí', async () => { co
   await js('bloqueo.release()'); const no = await mide(false);
   return { ok: antes && si && no, x: `apagable antes ${antes}, encendida en clase ${si}, apagable después ${no}` }; });
 await prueba('voz: la frase termina y avisa', async () => { const x = await js(`new Promise(r=>{const u=new SpeechSynthesisUtterance('Inhala');u.lang='es-ES';u.onend=()=>r('end');u.onerror=e=>r('error '+e.error);speechSynthesis.speak(u);setTimeout(()=>r('nada'),30000)})`); return { ok: x !== 'nada', x: x + ' voces:' + await js('speechSynthesis.getVoices().length') }; });
-await prueba('Atrás cierra una ventana abierta', async () => { await js(`document.querySelector('[data-v=posturas]').click();new Promise(r=>setTimeout(()=>{dlg.showModal();r()},500))`); atras(); await espera(1200); const x = await js(`document.querySelectorAll('dialog[open]').length`); return { ok: x === 0 && arriba().includes(PK), x }; });
+await prueba('Atrás cierra una ventana abierta', async () => { await js(`document.querySelector('[data-v=posturas]').click();new Promise(r=>setTimeout(()=>{dlg.showModal();r()},500))`); atras(); await espera(1200); const x = await js(`document.querySelectorAll('dialog[open]').length`); return { ok: x === 0 && arriba().includes(PK), x: `${x} ${focos.at(-1)} ${sh('logcat -d -s ActivityManager:E WindowManager:I InputDispatcher:W | grep -iE "ANR|not responding|focus" | tail -4')}` }; });
 await prueba('Atrás sale de la hoja dibujada y del modo clase', async () => { const v = q => js(`!!document.querySelector('${q}:not([hidden])')`), r = [];
   for (const [f, q] of [['choja', '#hoja'], ['cplay', '#play']]) { await ejemplo(f); r.push(await v(q)); foto('6-' + q.slice(1)); atras(); await espera(1200); r.push(await v(q)); }
-  return { ok: r.join() === 'true,false,true,false', x: r.join() }; });
+  return { ok: r.join() === 'true,false,true,false', x: r.join() + ' ' + focos.slice(-2).join(' ') }; });
+await prueba('Atrás responde siempre', async () => { const r = []; for (let i = 0; i < 6; i++) { await js(`document.querySelector('#dlg').showModal()`); await espera(300); atras(); await espera(1200); r.push(await js(`document.querySelectorAll('dialog[open]').length`)); } return { ok: r.every(x => x === 0), x: r.join() + ' ' + focos.at(-1) }; });
 await prueba('Atrás en la pantalla principal no cierra la app', async () => { const pid = sh(`pidof ${PK}`); atras(); const x = await hasta(() => !arriba().includes(PK)); return { ok: x && sh(`pidof ${PK}`) === pid }; });
 await prueba('los enlaces externos salen de la app', async () => { sh(`am start -W -n ${PK}/.MainActivity`); await js(`(()=>{const a=document.createElement('a');a.href='https://example.com/';a.target='_blank';document.body.append(a);a.click()})()`); const x = await hasta(() => !arriba().includes(PK), 10), u = await js('location.href'); return { ok: !!x && u.includes('enhebra'), x: arriba() }; });
 await prueba('sin cierres inesperados', () => { const x = sh('logcat -d -b crash'); return { ok: !x.includes(PK), x: x.slice(0, 500) }; });
