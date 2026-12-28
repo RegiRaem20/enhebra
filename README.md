@@ -9,7 +9,7 @@ App web en español para que profesores de yoga preparen y den sus clases: bibli
 Es una página estática. No necesita servidor ni instalación.
 
 - **Dónde se guarda:** las clases, notas y guiones se quedan en el navegador de cada persona. En "Mis clases" se puede guardar y recuperar una copia.
-- **Comunidad:** muestra las clases de ejemplo y las que haya en `comunidad.json`.
+- **Clases ya hechas:** ejemplos para partir de ellas, dentro de "Crear".
 - **Sin conexión:** después de la primera visita funciona sin internet y se puede instalar en el móvil.
 
 La clasificación de los siete arquetipos de yin es de Paul y Suzee Grilley. Textos y figuras originales.
