@@ -121,24 +121,18 @@ svg.esp,.pic.esp svg{transform:scaleX(-1)}
 
 /* logotipo, intro y portada */
 .logo{width:100%;display:block}
-#intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#fbe0c6,#3d2b25),light-dark(#e6b08e,#1c1513) 85%);animation:introF .5s 3.7s cubic-bezier(.4,0,.2,1) forwards;cursor:pointer}
-#intro>div{position:relative;display:grid;justify-items:center;text-align:center;animation:introZ .5s 3.7s cubic-bezier(.4,0,.2,1) forwards}
-#intro .halo{position:absolute;top:-8%;left:50%;width:min(86vw,360px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,light-dark(#ffe9c9,#7a4a38) 0,transparent 68%);opacity:0;animation:introG 2.6s .2s ease-out forwards}
-#intro .logo{position:relative;width:min(56vw,190px);overflow:visible;filter:drop-shadow(0 10px 18px light-dark(#b5533c33,#0008));transform-origin:50% 33.3%;animation:introL 2.2s .3s cubic-bezier(.45,0,.35,1) both}#intro .sub{visibility:hidden}.cose{display:none}#intro .cose{display:inline}#intro .hilo{display:none}#intro .hueco{opacity:0;animation:introO .3s .6s forwards}
-#intro .pt{transform-box:view-box;transform-origin:60px 85px;animation:introP .7s cubic-bezier(.2,.9,.25,1.12) both}
-#intro .p1{--r:0deg;animation-delay:.05s}#intro .p2{--r:-34deg;animation-delay:.15s}#intro .p3{--r:34deg;animation-delay:.15s}#intro .p4{--r:-62deg;animation-delay:.27s}#intro .p5{--r:62deg;animation-delay:.27s}
-#intro .hilo,#intro .agua,#intro .sub path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
-#intro .agua{animation:introA .5s .8s ease-out forwards}
+#intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#fbe0c6,#3d2b25),light-dark(#e6b08e,#1c1513) 85%);cursor:pointer}
+#intro>div{position:relative;display:grid;justify-items:center;text-align:center;will-change:transform}
+#intro .halo{position:absolute;top:-8%;left:50%;width:min(86vw,360px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,light-dark(#ffe9c9,#7a4a38) 0,transparent 68%)}
+#intro .logo{position:relative;width:min(56vw,190px);overflow:visible}#intro .pt{filter:drop-shadow(0 3px 4px light-dark(#b5533c22,#0005))}
+.cose{display:none}#intro .cose{display:inline}#intro .hilo,#intro .sub{visibility:hidden}
+#intro .sobre{position:absolute;top:0;left:50%;translate:-50% 0;width:min(56vw,190px);overflow:visible;pointer-events:none}
+#intro .agua{stroke-dasharray:1 2}
 #intro b{position:relative;margin-top:10px;font:400 46px/1.1 var(--dis);color:light-dark(#8a3f2d,#f6d3c2);letter-spacing:.03em;display:flex}
-#intro b i{font-style:normal;display:inline-block;animation:introT .6s calc(1.6s + var(--i)*.045s) cubic-bezier(.2,.8,.2,1) both}
-#intro .sub{width:150px;margin-top:4px}#intro .sub path{animation:introH .6s 3.05s ease-out forwards}
-#intro .lema{margin-top:8px;color:var(--dim);font-size:15px;letter-spacing:.14em;text-transform:uppercase;animation:introT .5s 2.3s both}
-@keyframes introF{to{opacity:0;visibility:hidden}}@keyframes introZ{to{transform:scale(1.08)}}
-@keyframes introP{from{opacity:0;transform:rotate(var(--r)) scale(.12)}60%{opacity:1}}
-@keyframes introT{from{opacity:0;transform:translateY(14px)}}@keyframes introH{from{opacity:1}to{opacity:1;stroke-dashoffset:0}}@keyframes introA{from{opacity:.55}to{opacity:.55;stroke-dashoffset:0}}
-@keyframes introG{0%{opacity:0;scale:.6}45%{opacity:.9}100%{opacity:.55;scale:1.1}}
-@keyframes introL{from{transform:scale(1.3)}}@keyframes introO{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}#intro .cose{display:none}#intro .sub{visibility:visible}#intro .hilo{display:inline}#intro .hilo,#intro .sub path{stroke-dashoffset:0;opacity:1}#intro .agua{stroke-dashoffset:0;opacity:.55}#intro .halo{opacity:.5}#intro{animation:introF .01s 1.6s forwards!important}}
+#intro b i{font-style:normal;display:inline-block;will-change:transform}
+#intro .sub{width:150px;margin-top:4px}
+#intro .lema{margin-top:8px;color:var(--dim);font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){#intro .cose,#intro .sobre{display:none}#intro .hilo,#intro .sub{visibility:visible}#intro .agua{opacity:.55}}
 .marca{display:flex;align-items:center;gap:10px;font:400 22px var(--dis);margin-bottom:14px;padding:0 8px 0 0;min-height:46px;background:none;color:inherit;cursor:pointer}.marca .logo{width:46px;transition:transform .25s}.marca:hover .logo{transform:scale(1.08)}.head>.marca{margin-inline:0}
 @media(min-width:900px){.marca{position:absolute;top:20px;left:max(4vw,18px);margin:0;z-index:1}}@media(min-width:900px) and (max-width:1040px){.marca span{display:none}}
 .ini h1{font-size:clamp(34px,7vw,52px);max-width:14em}.ini p{max-width:34em;margin-top:8px;font-size:17px}
@@ -173,3 +167,19 @@ svg.esp,.pic.esp svg{transform:scaleX(-1)}
 @media(min-width:900px){.tirab svg{width:84px}}
 .edita .sec p{flex:1 1 130px}
 @media(max-width:899px){.edita .head{padding-top:20px}.edita .head .wave{height:64px}.edita .marca{margin-bottom:6px}.edita .marca .logo{width:38px}.edita #toast{bottom:96px}}
+
+/* Lo elegido se marca igual en toda la app: color, borde y una marca */
+#nav [aria-current]{background:var(--main);color:var(--onmain)}
+.chips [aria-pressed=true]::before,.seg [aria-pressed=true]::before,.ordena [aria-pressed=true]::before{content:"✓";margin-right:6px;font-weight:700}
+.losas button{position:relative}.losas [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--main),0 0 0 1px var(--main)}.losas [aria-pressed=true] b{color:var(--main)}
+.losas [aria-pressed=true]::after,.fcard.usada::after,.avs [aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--main);color:var(--onmain);font-weight:700;font-size:15px;box-shadow:0 0 0 2px var(--card)}
+.avs button{position:relative}.avs [aria-pressed=true]{font-weight:700}.avs [aria-pressed=true]::after{top:-4px;right:8px;width:24px;height:24px;font-size:13px}
+.fcard{position:relative}.fcard.usada{box-shadow:0 0 0 3px var(--main)}.cell.usada .card svg{outline:3px solid var(--main);outline-offset:-3px;border-radius:18px}.cell .add.on{background:var(--main);color:var(--onmain);font-weight:700}
+label select:has(option:checked:not([value=""])):not([data-ord],[data-pdfc]){border-color:var(--main);background-color:var(--soft);font-weight:600}
+.cl.es{box-shadow:0 0 0 2.5px var(--main)}.tag{color:var(--main);font-weight:700;display:block}
+.elige{margin:12px 0}.elige .lb,#fil>.lb{display:block;font-size:14px;color:var(--dim);margin:12px 0 6px}.chips.fija{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.estr .elige{margin:0}.res{background:var(--soft);border-radius:18px;padding:12px 16px;margin:4px 0 0}
+.ahora{border-left:5px solid var(--main);background:var(--card);border-radius:8px 22px 22px 8px;padding:14px 18px;margin-bottom:14px;box-shadow:0 2px 12px light-dark(#9a4a360f,#0003)}.ahora b{font:400 20px var(--dis);display:block;margin-bottom:4px}.ahora p{margin:0}.ahora button{margin-top:10px}
+.elegido{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;font-size:15px;color:var(--dim)}.elegido button{min-height:44px;padding:4px 14px;font-size:15px;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--main)}.elegido button::before{content:"✓";color:var(--main);font-weight:700;margin-right:6px}
+.pasos .ok i{background:var(--soft);color:var(--main);box-shadow:inset 0 0 0 2px var(--main);font-weight:700}
+@media(min-width:900px){.wrap #fil .chips,.crea .losas,.wrap #filc .losas{flex-wrap:wrap;overflow:visible}.ahora,.elegido{max-width:760px}}
