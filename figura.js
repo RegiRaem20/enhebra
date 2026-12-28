@@ -11,7 +11,7 @@ let avatar='luna';
 for(const id of ['guerrero-2','triangulo','angulo-lateral','diosa','arbol','media-luna','plancha-lateral','facil','mariposa','libelula','giros-hombros','brazos-v','torsion-tumbada','mariposa-tumbada','banana','savasana']){const p=POSTURAS.find(x=>x.id===id);if(p){p.fig.v=1;if(id==='guerrero-2')p.fig.perfil=1;if(['guerrero-2','triangulo','media-luna','plancha-lateral','torsion-tumbada','savasana'].includes(id))p.fig.abre=1}}
 const FIG=(()=>{
   const R=Math.PI/180, at=(o,a,d)=>[o[0]+Math.cos(a*R)*d,o[1]+Math.sin(a*R)*d], ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/R, dis=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]), mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-  const ik=(o,[x,y,b=1],l)=>{let d=Math.min(Math.hypot(x-o[0],y-o[1]),2*l-.05);const g=ang(o,[x,y]);if(d>1.72*l)l=d/2+.02;return [o,at(o,g+b*Math.acos(Math.max(.01,d)/(2*l))/R,l),at(o,g,d)]};
+  const ik=(o,[x,y,b=1],l,e=1.012)=>{let d=Math.min(Math.hypot(x-o[0],y-o[1]),2*l-.05);const g=ang(o,[x,y]);if(d>1.72*l)l=d/2*e;return [o,at(o,g+b*Math.acos(Math.max(.01,d)/(2*l))/R,l),at(o,g,d)]};
   const tono=(h,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16);return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0')}).join('');
   const N=q=>q[0].toFixed(1)+' '+(-q[1]).toFixed(1);
   const curva=(p,n=14,f=.3)=>{ // línea central con las articulaciones redondeadas
@@ -23,8 +23,8 @@ const FIG=(()=>{
     c.forEach((q,i)=>{const g=ang(c[Math.max(0,i-1)],c[Math.min(n,i+1)]),t=L[i]/T,a=radio(ri,t)*k,b=radio(rd,t)*k,o=[q[0]+dx*(a+b)/2,q[1]+dy*(a+b)/2];I.push(at(o,g+90,a));D.push(at(o,g-90,b))});
     const e=(a,b)=>{const r=(dis(a,b)/2).toFixed(1);return `A${r} ${r} 0 0 1 ${N(b)}`};D.reverse();
     return `M${N(I[0])}L${I.slice(1).map(N).join(' ')}${e(I.at(-1),D[0])}L${D.slice(1).map(N).join(' ')}${e(D.at(-1),I[0])}Z`};
-  const vol=(c,ri,rd,col,o=1)=>{const p=(d,f,x='')=>`<path d="${d}" fill="${f}"${x}/>`;return p(tubo(c,ri,rd),tono(col,-.1*o),` stroke="${tono(col,-.22)}" stroke-width=".38"`)+p(tubo(c,ri,rd,.8,-.13,.16),col)+p(tubo(c,ri,rd,.34,-.32,.42),tono(col,.2),' opacity=".6"')};
-  const PIERNA=[[0,6.1],[.22,5.9],[.46,4],[.54,3.7],[.68,4.15],[.86,2.9],[1,2.2]], BRAZO=[[0,3.2],[.2,3],[.47,2.25],[.58,2.4],[.82,1.8],[1,1.5]];
+  const vol=(c,ri,rd,col,o=1)=>{const p=(d,f,x='')=>`<path d="${d}" fill="${f}"${x}/>`;return p(tubo(c,ri,rd),tono(col,-.13*o),` stroke="${tono(col,-.2)}" stroke-width=".3"`)+p(tubo(c,ri,rd,.84,-.1,.13),col)};
+  const PIERNA=[[0,7.1],[.2,7],[.44,5],[.53,4.6],[.67,5.2],[.86,3.3],[1,2.5]], BRAZO=[[0,4],[.18,3.9],[.46,2.9],[.58,3],[.82,2.2],[1,1.8]];
   const recorta=(c,t)=>c.slice(0,Math.ceil(c.length*t));
   function perfil(A,bajo){const h=A.pelo,h2=tono(h,.2),p=A.piel; const mono=bajo?(A.peinado==='corto'?'':`<circle cx="-7.4" cy="3.2" r="3.4" fill="${h}"/>`):A.peinado==='mono'?`<circle cx="-5.6" cy="-9" r="3.7" fill="${h}"/><path d="M-7.900-9.600q2.300-2.400 4.700-.5" stroke="${h2}" stroke-width=".6" fill="none"/>`:A.peinado==='rizo'?`<g fill="${h}"><circle cx="-6.500" cy="-9" r="4.700"/><circle cx="-10" cy="-6" r="3"/><circle cx="-3" cy="-11.500" r="3"/><circle cx="-9" cy="-10.800" r="2.700"/></g>`:'';
     return mono+`<path d="M-1-8C3.800-8.400 6.400-5.800 6.300-2.700C6.300-2 6.100-1.600 6.400-1L7.800 1.500C8 2.100 7.100 2.300 6.700 2.400C7.200 3 7.200 3.400 6.700 3.700C7 4.200 6.900 4.600 6.400 4.900C6.600 6.100 6 7.200 4.700 7.200C2.900 7.100 1 6.100 0 4.700L-3.500 5.200C-7.500 3-8-7.200-1-8Z" fill="${p}"/><path d="M0 4.700C1 6.100 2.900 7.100 4.700 7.200C3.200 5.900 1.700 4.700 .8 3Z" fill="${tono(p,-.14)}"/><ellipse cx="4" cy="2.400" rx="1.500" ry="1" fill="#e2705f" opacity=".28"/><path d="M3.300-.400q1.200 1 2.400.1" stroke="${tono(h,-.2)}" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M3.300-2.600q1.300-.8 2.500-.2" stroke="${A.pelo==='#c9c6c8'?'#8d8587':h}" stroke-width=".6" fill="none" stroke-linecap="round"/><path d="M5.200 4q.8.2 1.400-.2" stroke="${tono(p,-.42)}" stroke-width=".55" fill="none" stroke-linecap="round"/><path d="${A.peinado==='corto'?'M5.600-5.400C5.200-9.600-3.500-10.600-6.800-6.200C-9-2.800-7.900 1.800-5.800 3.600C-4.600 3.200-3.400 1.900-3 .1L-1.800-2.600C1-3 4-3.600 5.600-5.400Z':'M5-6C2.900-9.900-5-9.700-7.400-4.700C-9-.9-7.900 3.700-4.700 5.300C-3.200 5.500-2.500 4.500-2.300 2.900C-2.100.9-1-.5.8-1.700C3.300-3.100 4.900-4.300 5-6Z'}" fill="${h}"/><path d="M-6-4.200C-4.400-7.600-.5-8.700 2.500-7.300" stroke="${h2}" stroke-width=".7" fill="none" stroke-linecap="round"/><ellipse cx="-1" cy="1" rx="1.100" ry="1.600" fill="${tono(p,-.07)}"/>`}
@@ -35,16 +35,16 @@ const FIG=(()=>{
     const lat=(q,a,d)=>at(q,a-90,d), prox=(o,a,L)=>L.map((l,i)=>[i,(l[0]-o[0])*Math.cos((a-90)*R)+(l[1]-o[1])*Math.sin((a-90)*R)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
     const base=(o,a,L,d)=>{if(!f.v||L.length<2)return L.map(()=>o);const k=prox(o,a,L);return L.map((_,i)=>lat(o,a,k[0]===i?d:-d))};
     const bA=base(at(s,ej,-1.5),ej,f.a,6.6), bL=base(p,ep,f.l,3.3);
-    const s0=at(s,ej,-1.5), brazos=f.a.map((a,i)=>ik(bA[i],f.abre&&a[1]>5||f.abre&&f.top?[a[0]+bA[i][0]-s0[0],a[1]+bA[i][1]-s0[1],a[2]]:a,16.3)), piernas=f.l.map((l,i)=>[ik(bL[i],l,l[4]||23.2),l[3]||0]);
+    const s0=at(s,ej,-1.5), brazos=f.a.map((a,i)=>ik(bA[i],f.abre&&a[1]>5||f.abre&&f.top?[a[0]+bA[i][0]-s0[0],a[1]+bA[i][1]-s0[1],a[2]]:a,16.3)), piernas=f.l.map((l,i)=>[ik(bL[i],l,l[4]||23.2,1.004),l[3]||0]);
     const oscuro=k=>({...A,piel:tono(A.piel,-.17),ropa:tono(A.ropa,-.22)}), lejos=oscuro();
-    const pierna=([k,pie],B)=>{const cc=curva(k,12,.24),an=k[2]; return vol([at(an,pie,-1.6),at(an,pie,2.5),at(an,pie,7.6)],[[0,2.2],[.5,2.1],[1,1.15]],undefined,B.piel)+vol(cc.slice(-9),[[0,2.7],[1,2.1]],undefined,B.piel)+vol(recorta(cc,.93),PIERNA,undefined,B.ropa)};
-    const brazo=(k,B)=>{const g=ang(k[1],k[2]),m=k[2],plana=!f.top&&m[1]<5.5,d=plana?(Math.abs(g)>150&&m[1]<4?180:0):g; return vol([at(m,d,-.6),at(m,d,3),at(m,d,6.4)],[[0,1.6],[.45,1.9],[1,1]],undefined,B.piel)+vol(curva(k,12,.22),BRAZO,undefined,B.piel)};
+    const pierna=([k,pie],B)=>{const cc=curva(k,12,.42),an=k[2]; return vol([at(an,pie,-2),at(an,pie,2.5),at(an,pie,8.2)],[[0,2.6],[.45,2.5],[.8,1.9],[1,1.4]],undefined,B.piel)+vol(cc.slice(-9),[[0,3.1],[1,2.4]],undefined,B.piel)+vol(recorta(cc,.93),PIERNA,undefined,B.ropa)};
+    const brazo=(k,B)=>{const g=ang(k[1],k[2]),m=k[2],plana=!f.top&&m[1]<5.5,d=plana?(Math.abs(g)>150&&m[1]<4?180:0):g; return vol([at(m,d,-.8),at(m,d,3),at(m,d,7)],[[0,1.9],[.45,2.4],[.8,1.9],[1,1.1]],undefined,B.piel)+vol(curva(k,12,.4),BRAZO,undefined,B.piel)};
     const par=(L,fn)=>L.length>1?(f.v?[fn(L[0],A)+fn(L[1],A),'']:[fn(L[0],lejos),fn(L[1],A)]):['',fn(L[0],A)];
     const [l0,l1]=par(piernas,pierna),[b0,b1]=par(brazos,brazo);
-    const T=curva([at(p,ep,-2.500),w,at(s,ej,3)],12,.62); let ri,rd;
-    if(f.v)ri=rd=[[0,6.3],[.14,6.9],[.42,4.9],[.7,6.4],[.88,6.7],[1,2.6]]; else {ri=[[0,5.4],[.13,6.7],[.42,3.7],[.74,5.1],[.9,4.2],[1,2.3]];rd=[[0,4.6],[.2,5],[.45,4.3],[.72,6.2],[.9,4.1],[1,2.3]]}
+    const T=curva([at(p,ep,-2.500),f.v||f.top?w:at(w,(ep+ej)/2-90,1.5),at(s,ej,3)],12,.7); let ri,rd;
+    if(f.v)ri=rd=[[0,7.2],[.14,7.9],[.42,5.9],[.7,7],[.86,7.6],[1,3]]; else {ri=[[0,6.2],[.13,7.6],[.42,5],[.74,5.8],[.9,4.7],[1,2.6]];rd=[[0,5.2],[.2,5.6],[.45,5.2],[.72,6.7],[.9,4.6],[1,2.6]]}
     const corte=T.length*.46|0, sub=(a,b)=>r=>{const o=[[0,radio(r,a)]];r.forEach(([t,x])=>{if(t>a&&t<b)o.push([(t-a)/(b-a),x])});o.push([1,radio(r,b)]);return o}, pant=sub(0,.46);
-    const cuello=vol([at(s,ej,0),mix(s,c,.35),mix(s,c,.75)],[[0,2.9],[1,2.4]],undefined,tono(A.piel,-.08));
+    const cuello=vol([at(s,ej,0),mix(s,c,.35),mix(s,c,.75)],[[0,3.2],[1,2.7]],undefined,tono(A.piel,-.08));
     const tapa=T.length*.88|0, tela=sub(0,.88), tronco=vol(T,ri,rd,A.piel)+vol(T.slice(0,tapa),tela(ri),tela(rd),A.top)+vol(T.slice(0,corte),pant(ri),pant(rd),A.ropa);
     const cab=`<g transform="translate(${N(c)}) rotate(${(90-f.h).toFixed(1)}) scale(.93)">${f.v&&!f.perfil?frente(A):perfil(A,Math.sin(f.h*R)<-.6)}</g>`;
     const todo=[p,s,...brazos.flatMap(k=>[...k,at(k[2],ang(k[1],k[2]),7)]),...piernas.flatMap(([k,g])=>[...k,at(k[2],g,7)])], xs=todo.map(q=>q[0]).concat(c[0]-10,c[0]+10), ys=todo.map(q=>q[1]).concat(c[1]+(f.h>20&&f.h<160?14:9)), x0=Math.min(...xs),x1=Math.max(...xs),cx=(x0+x1)/2,alto=Math.max(...ys),W=Math.max(118,x1-x0+20,(alto+19)*1.15),H=W/1.15,y0=f.top?-(Math.max(...ys)+Math.min(...ys))/2-H/2:-H+14;

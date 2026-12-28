@@ -26,7 +26,7 @@ POSTURAS.push(
 );
 Object.assign(YIN,{
 cordones:{t:210,eco:60,sos:`Siéntate y cruza una rodilla por encima de la otra. Los pies quedan a los lados. [8]
-Si un lado de la cadera se levanta, pon una manta debajo. Queremos los dos apoyados. [8]
+Si un lado de la cadera se levanta, pon una manta debajo. Lo ideal es que los dos queden apoyados. [8]
 [silencio]
 Quédate en vertical o déjate caer un poco hacia delante. La espalda puede redondearse. [8]
 [silencio]
@@ -324,9 +324,9 @@ El esfuerzo se va por la espalda. [8]`,fig:'nino'}});
 // En una clase de yin estas también encajan, aunque no formen parte de los siete
 const ARQ_DE={};for(const k in ARQ)ARQ[k].L.forEach(i=>ARQ_DE[i]=k);
 const ES_YIN=new Set([...Object.keys(ARQ_DE),...Object.keys(YIN),'mariposa-tumbada','reposo','facil','savasana']);
-APP_SEC.unshift(['Yin con los siete arquetipos','flexibilidad',2,'Una postura de cada arquetipo de Paul Grilley, para recorrer todo el cuerpo.',[['Llegar','facil 60'],['Despertar','perro-abajo 90','dragon 120'],['Quedarse','cordones 210','media-silla 180','libelula 300','oruga 300'],['Recoger','torsion-tumbada 210','savasana 600']],'yin','tarde',`Hoy recorremos los siete arquetipos del yin, tal como los ordena Paul Grilley. [6]
-Son siete familias de posturas. Con ellas tocamos todo el cuerpo sin repetir. [6]
-Empezamos con dos más activas, el perro y el dragón, para despertar brazos y piernas. [6]
-Después bajamos al suelo con las cinco más quietas. [6]
+APP_SEC.unshift(['Yin con los siete arquetipos','flexibilidad',2,'Una postura de cada arquetipo de Paul Grilley, para recorrer todo el cuerpo.',[['Llegar','facil 60'],['Despertar','perro-abajo 90','dragon 120'],['Quedarse','cordones 210','media-silla 180','libelula 300','oruga 300'],['Recoger','torsion-tumbada 210','savasana 600']],'yin','tarde',`Hoy recorres los siete arquetipos del yin, tal como los ordena Paul Grilley. [6]
+Son siete familias de posturas. Con ellas tocas todo el cuerpo sin repetir. [6]
+Empiezas con dos más activas, el perro y el dragón, para despertar brazos y piernas. [6]
+Después bajas al suelo con las cinco más quietas. [6]
 Busca una sensación que puedas acompañar, no la forma de la persona de al lado. [8]
 Ten cerca un cojín, una manta y dos bloques. [10]`,'','gemela']);

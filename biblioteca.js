@@ -18,10 +18,10 @@ const LADO=l=>`mano ${l}, pulgar, índice, corazón, anular, meñique, palma, do
 const cap=s=>s.replace(/(^|\n)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 const ROTA=p=>`Voy a nombrar partes del cuerpo. Lleva allí la atención y suéltala cuando oigas la siguiente. [4]
 No hace falta mover nada. [4]
-Empezamos por el lado derecho. [3]
+Empieza por el lado derecho. [3]
 ${cap(lista_(LADO('derecha'),p))}
 Todo el lado derecho a la vez. [8]
-Pasamos al lado izquierdo. [3]
+Pasa al lado izquierdo. [3]
 ${cap(lista_(LADO('izquierda'),p))}
 Todo el lado izquierdo a la vez. [8]
 Ahora la espalda. [3]
@@ -48,7 +48,7 @@ Suéltala. Queda sembrada. [6]`,
  'Rotación de la atención':ROTA(3),
  'Respiración':`Lleva la atención a la respiración, tal como está. [10]
 Nota cómo el vientre sube al tomar aire y baja al soltarlo. [12]
-Vamos a contar las exhalaciones hacia atrás, desde quince. [4]
+Te invito a contar las exhalaciones hacia atrás, desde quince. [4]
 Al soltar el aire, quince. Al soltar otra vez, catorce. Sigue a tu ritmo. [45]
 Si pierdes la cuenta, empieza de nuevo en quince. [45]
 Deja los números donde estén. Quédate un momento con el vaivén. [12]`,
