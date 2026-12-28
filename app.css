@@ -121,24 +121,24 @@ svg.esp,.pic.esp svg{transform:scaleX(-1)}
 
 /* logotipo, intro y portada */
 .logo{width:100%;display:block}
-#intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#fdeedb,#3d2b25),light-dark(#efc6a8,#1c1513) 78%);animation:introF .7s 3.9s cubic-bezier(.4,0,.2,1) forwards;cursor:pointer}
-#intro>div{position:relative;display:grid;justify-items:center;text-align:center;animation:introZ .7s 3.9s cubic-bezier(.4,0,.2,1) forwards}
+#intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#fbe0c6,#3d2b25),light-dark(#e6b08e,#1c1513) 85%);animation:introF .7s 5.1s cubic-bezier(.4,0,.2,1) forwards;cursor:pointer}
+#intro>div{position:relative;display:grid;justify-items:center;text-align:center;animation:introZ .7s 5.1s cubic-bezier(.4,0,.2,1) forwards}
 #intro .halo{position:absolute;top:-8%;left:50%;width:min(86vw,360px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,light-dark(#ffe9c9,#7a4a38) 0,transparent 68%);opacity:0;animation:introG 2.6s .2s ease-out forwards}
-#intro .logo{position:relative;width:min(48vw,200px);overflow:visible;filter:drop-shadow(0 10px 18px light-dark(#b5533c33,#0008));transform-origin:50% 33.3%;animation:introL 2.5s .95s cubic-bezier(.45,0,.3,1) both}.cose{display:none}#intro .cose{display:inline}#intro .hilo{display:none}#intro .hueco{opacity:0;animation:introO .4s 1s forwards}
+#intro .logo{position:relative;width:min(56vw,190px);overflow:visible;filter:drop-shadow(0 10px 18px light-dark(#b5533c33,#0008));transform-origin:50% 33.3%;animation:introL 2.6s .6s cubic-bezier(.45,0,.35,1) both}#intro .sub{visibility:hidden}.cose{display:none}#intro .cose{display:inline}#intro .hilo{display:none}#intro .hueco{opacity:0;animation:introO .4s 1s forwards}
 #intro .pt{transform-box:view-box;transform-origin:60px 85px;animation:introP .95s cubic-bezier(.2,.9,.25,1.12) both}
 #intro .p1{--r:0deg;animation-delay:.15s}#intro .p2{--r:-34deg;animation-delay:.32s}#intro .p3{--r:34deg;animation-delay:.32s}#intro .p4{--r:-62deg;animation-delay:.5s}#intro .p5{--r:62deg;animation-delay:.5s}
 #intro .hilo,#intro .agua,#intro .sub path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
 #intro .agua{animation:introA .8s 1.1s ease-out forwards}
 #intro b{position:relative;margin-top:10px;font:400 46px/1.1 var(--dis);color:light-dark(#8a3f2d,#f6d3c2);letter-spacing:.03em;display:flex}
-#intro b i{font-style:normal;display:inline-block;animation:introT .6s calc(2.75s + var(--i)*.05s) cubic-bezier(.2,.8,.2,1) both}
+#intro b i{font-style:normal;display:inline-block;animation:introT .6s calc(2.7s + var(--i)*.07s) cubic-bezier(.2,.8,.2,1) both}
 #intro .sub{width:150px;margin-top:4px}#intro .sub path{animation:introH .6s 3.05s ease-out forwards}
-#intro .lema{margin-top:8px;color:var(--dim);font-size:15px;letter-spacing:.14em;text-transform:uppercase;animation:introT .6s 3.1s both}
+#intro .lema{margin-top:8px;color:var(--dim);font-size:15px;letter-spacing:.14em;text-transform:uppercase;animation:introT .8s 3.9s both}
 @keyframes introF{to{opacity:0;visibility:hidden}}@keyframes introZ{to{transform:scale(1.08)}}
 @keyframes introP{from{opacity:0;transform:rotate(var(--r)) scale(.12)}60%{opacity:1}}
 @keyframes introT{from{opacity:0;transform:translateY(14px)}}@keyframes introH{from{opacity:1}to{opacity:1;stroke-dashoffset:0}}@keyframes introA{from{opacity:.55}to{opacity:.55;stroke-dashoffset:0}}
 @keyframes introG{0%{opacity:0;scale:.6}45%{opacity:.9}100%{opacity:.55;scale:1.1}}
-@keyframes introL{0%,100%{transform:none}38%,66%{transform:scale(1.55)}}@keyframes introO{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}#intro .cose{display:none}#intro .hilo{display:inline}#intro .hilo,#intro .sub path{stroke-dashoffset:0;opacity:1}#intro .agua{stroke-dashoffset:0;opacity:.55}#intro .halo{opacity:.5}#intro{animation:introF .01s 1.6s forwards!important}}
+@keyframes introL{from{transform:scale(1.3)}}@keyframes introO{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}#intro .cose{display:none}#intro .sub{visibility:visible}#intro .hilo{display:inline}#intro .hilo,#intro .sub path{stroke-dashoffset:0;opacity:1}#intro .agua{stroke-dashoffset:0;opacity:.55}#intro .halo{opacity:.5}#intro{animation:introF .01s 1.6s forwards!important}}
 .marca{display:flex;align-items:center;gap:10px;font:400 22px var(--dis);margin-bottom:18px}.marca .logo{width:46px}
 .ini h1{font-size:clamp(34px,7vw,52px);max-width:14em}.ini p{max-width:34em;margin-top:8px;font-size:17px}
 .ideas{margin-bottom:8px}.sem svg{border-radius:0}.crea h2{margin-top:26px}.crea h2:first-child{margin-top:0}.crea .ayu{margin:4px 0 0}
