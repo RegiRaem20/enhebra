@@ -242,7 +242,7 @@ Si te parece bien, pon una mano donde lo notes, o imagina que la pones. [15]
 Como harías con un animal pequeño que se ha asustado. [15]
 Sin apretar. Sin pedirle que se vaya. [15]
 Puedes decirle: te veo. [15]
-Puedes decirle: no estás solo en esto, estoy contigo. [20]
+Puedes decirle: aquí tienes compañía, estoy contigo. [20]
 Y a la vez, en otro lugar del cuerpo, busca algo que esté bien. Una mano templada, un pie tranquilo. [20]
 Deja que las dos cosas quepan. Lo que pesa y lo que está en calma. [30]`,
 'Volver sin prisa':`En algún momento, sin que sea ahora mismo, irás volviendo. [15]
@@ -303,7 +303,7 @@ Damos tiempo, damos oído, damos la última ración. [6]
 Y cuando alguien nos ofrece algo, decimos: no hacía falta. [8]
 Recibir puede dar vergüenza, porque nos deja ver que también necesitamos. [8]
 Pero una taza que solo sirve acaba seca. [8]
-Necesitar no te hace menos. Te hace cercana, cercano. [10]
+Necesitar no te hace menos. Te acerca a los demás. [10]
 Hoy no tienes que devolver nada. [8]
 Durante un rato, el cuidado viene hacia ti. [12]`],
 'Hacer nido',

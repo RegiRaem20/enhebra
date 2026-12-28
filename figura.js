@@ -2,9 +2,7 @@
 const FAM = {pie:['De pie','#f3c9b0'],equilibrio:['Equilibrio','#f1d9a4'],rodillas:['De rodillas','#efc3c4'],'boca-abajo':['Boca abajo','#a9d3d3'],sentada:['Sentada','#d3c6e6'],'boca-arriba':['Boca arriba','#b5cbe8'],invertida:['Invertida','#e9b6ac']};
 const AVATARES = {
   luna:{n:'Luna',piel:'#d99a78',pelo:'#3b2a2c',ropa:'#2f6664',top:'#fdf6ee',peinado:'mono'},
-  noa:{n:'Noa',piel:'#8a5640',pelo:'#1f1719',ropa:'#a4506a',top:'#f6d7a8',peinado:'rizo'},
-  leo:{n:'Leo',piel:'#e3ab88',pelo:'#6b4630',ropa:'#46567f',top:'#e4ecec',peinado:'corto'},
-  mar:{n:'Mar',piel:'#ebbd9f',pelo:'#c9c6c8',ropa:'#6f5a8c',top:'#f8e3e0',peinado:'mono'}
+  leo:{n:'Leo',piel:'#e3ab88',pelo:'#6b4630',ropa:'#46567f',top:'#e4ecec',peinado:'corto'}
 };
 let avatar='luna';
 // Posturas vistas de frente o desde arriba (el resto, de perfil mirando hacia delante)
@@ -34,7 +32,7 @@ const FIG=(()=>{
     const A=AVATARES[op.av||avatar], id='f'+(++n), p=f.p, w=at(p,f.t[0],17), s=at(w,f.t[1],17), ej=f.t[1], ep=f.t[0]; let c=at(s,f.h,13.2); if(!f.top&&c[1]<8)c=[c[0],8];
     const lat=(q,a,d)=>at(q,a-90,d), prox=(o,a,L)=>L.map((l,i)=>[i,(l[0]-o[0])*Math.cos((a-90)*R)+(l[1]-o[1])*Math.sin((a-90)*R)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
     const base=(o,a,L,d)=>{if(!f.v||L.length<2)return L.map(()=>o);const k=prox(o,a,L);return L.map((_,i)=>lat(o,a,k[0]===i?d:-d))};
-    const bA=base(at(s,ej,-1.5),ej,f.a,6.6), bL=base(p,ep,f.l,3.3);
+    const bA=base(at(s,ej,-1.5),ej,f.a,6.6).map((o,i)=>{if(f.v||f.top)return o;const k=Math.cos((ang(o,f.a[i])-ej)*R);return k>.35?lat(o,ej,-3.4*k):o}), bL=base(p,ep,f.l,3.3);
     const s0=at(s,ej,-1.5), brazos=f.a.map((a,i)=>ik(bA[i],f.abre&&a[1]>5||f.abre&&f.top?[a[0]+bA[i][0]-s0[0],a[1]+bA[i][1]-s0[1],a[2]]:a,16.3)), piernas=f.l.map((l,i)=>[ik(bL[i],l,l[4]||23.2,1.004),l[3]||0]);
     const oscuro=k=>({...A,piel:tono(A.piel,-.17),ropa:tono(A.ropa,-.22)}), lejos=oscuro();
     const pierna=([k,pie],B)=>{const cc=curva(k,12,.42),an=k[2]; return vol([at(an,pie,-2),at(an,pie,2.5),at(an,pie,8.2)],[[0,2.6],[.45,2.5],[.8,1.9],[1,1.4]],undefined,B.piel)+vol(cc.slice(-9),[[0,3.1],[1,2.4]],undefined,B.piel)+vol(recorta(cc,.93),PIERNA,undefined,B.ropa)};
@@ -47,12 +45,18 @@ const FIG=(()=>{
     const cuello=vol([at(s,ej,0),mix(s,c,.35),mix(s,c,.75)],[[0,3.2],[1,2.7]],undefined,tono(A.piel,-.08));
     const tapa=T.length*.88|0, tela=sub(0,.88), tronco=vol(T,ri,rd,A.piel)+vol(T.slice(0,tapa),tela(ri),tela(rd),A.top)+vol(T.slice(0,corte),pant(ri),pant(rd),A.ropa);
     const cab=`<g transform="translate(${N(c)}) rotate(${(90-f.h).toFixed(1)}) scale(.93)">${f.v&&!f.perfil?frente(A):perfil(A,Math.sin(f.h*R)<-.6)}</g>`;
-    const todo=[p,s,...brazos.flatMap(k=>[...k,at(k[2],ang(k[1],k[2]),7)]),...piernas.flatMap(([k,g])=>[...k,at(k[2],g,7)])], xs=todo.map(q=>q[0]).concat(c[0]-10,c[0]+10), ys=todo.map(q=>q[1]).concat(c[1]+(f.h>20&&f.h<160?14:9)), x0=Math.min(...xs),x1=Math.max(...xs),cx=(x0+x1)/2,alto=Math.max(...ys),W=Math.max(118,x1-x0+20,(alto+19)*1.15),H=W/1.15,y0=f.top?-(Math.max(...ys)+Math.min(...ys))/2-H/2:-H+14;
+    const todo=[p,s,...(f.ap||[]).flatMap(([k,x,y,w,h])=>[[x-w/2,y],[x+w/2,y+h*(k==='silla'?2.05:1)]]),...brazos.flatMap(k=>[...k,at(k[2],ang(k[1],k[2]),7)]),...piernas.flatMap(([k,g])=>[...k,at(k[2],g,7)])], xs=todo.map(q=>q[0]).concat(c[0]-10,c[0]+10), ys=todo.map(q=>q[1]).concat(c[1]+(f.h>20&&f.h<160?14:9)), x0=Math.min(...xs),x1=Math.max(...xs),cx=(x0+x1)/2,alto=Math.max(...ys),W=Math.max(118,x1-x0+20,(alto+19)*1.15),H=W/1.15,y0=f.top?-(Math.max(...ys)+Math.min(...ys))/2-H/2:-H+14;
     const cy=f.top?-(Math.max(...ys)+Math.min(...ys))/2:0, fondo=op.solo?'':`<rect x="${cx-W}" y="${y0-H}" width="${2*W}" height="${3*H}" fill="url(#${id})"/>${f.top?'':`<circle cx="${cx+W*.17}" cy="${y0+H*.42}" r="${H*.3}" fill="#fff" opacity=".34"/>`}`;
     const suelo=f.top?`<rect x="${cx-W*.46}" y="${cy-28}" width="${W*.92}" height="56" rx="5" fill="${tono(col,-.12)}"/><rect x="${cx-W*.46+2}" y="${cy-26}" width="${W*.92-4}" height="52" rx="4" fill="none" stroke="#fff" stroke-width=".7" opacity=".5"/>`
-      :(op.solo?'':`<rect x="${cx-W}" y="0" width="${2*W}" height="60" fill="${tono(col,-.09)}"/>`)+(f.wall?`<rect x="9" y="${y0-H}" width="${W}" height="${H*3}" fill="#fff" opacity=".42"/>`:'')+`<rect x="${cx-W*.46}" y="-.4" width="${W*.92}" height="4" rx="2" fill="${tono(A.ropa,.42)}"/><rect x="${cx-W*.46}" y="-.4" width="${W*.92}" height="1.300" rx=".6" fill="#fff" opacity=".4"/><ellipse cx="${cx}" cy="1" rx="${(x1-x0)/2}" ry="1.700" fill="#1d3a3a" opacity=".2"/>`;
+      :(op.solo?'':`<rect x="${cx-W}" y="0" width="${2*W}" height="60" fill="${tono(col,-.09)}"/>`)+(f.wall?`<rect x="${f.wall<0?-9-W:9}" y="${y0-H}" width="${W}" height="${H*3}" fill="#fff" opacity=".42"/>`:'')+`<rect x="${cx-W*.46}" y="-.4" width="${W*.92}" height="4" rx="2" fill="${tono(A.ropa,.42)}"/><rect x="${cx-W*.46}" y="-.4" width="${W*.92}" height="1.300" rx=".6" fill="#fff" opacity=".4"/><ellipse cx="${cx}" cy="1" rx="${(x1-x0)/2}" ry="1.700" fill="#1d3a3a" opacity=".2"/>`;
+    // Apoyos: [tipo, x del centro, y de la base, ancho, alto, giro]
+    const AP={bolster:'#8d5a7a',cojin:'#d6a64f',bloque:'#cfa878',manta:'#efe3cf',silla:'#8a6a58'};
+    const apoD=fr=>(f.ap||[]).filter(q=>!!q[6]===fr).map(([k,x,y,w,h,g=0])=>{const c=AP[k]||AP.bloque,o=`transform="rotate(${-g} ${x} ${-y})"`;
+      if(k==='silla')return `<g fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M${x-w/2} ${-y}V${-y-h*2.05}M${x+w/2} ${-y}V${-y-h}M${x-w/2} ${-y-h*.45}H${x+w/2}"/><path d="M${x-w/2-1.5} ${-y-h}H${x+w/2+2}" stroke-width="4.2"/><path d="M${x-w/2} ${-y-h*1.55}V${-y-h*2.05}" stroke-width="4.6"/></g>`;
+      const r=k==='bolster'||k==='cojin'?Math.min(w,h)/2:k==='manta'?h/2:1.6;
+      return `<g ${o}><rect x="${x-w/2}" y="${-y-h}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${tono(c,-.22)}" stroke-width=".4"/><rect x="${x-w/2+1.2}" y="${-y-h+1}" width="${w-2.4}" height="${Math.max(.8,h*.28)}" rx="${Math.min(r,h*.14)}" fill="#fff" opacity=".22"/>${k==='manta'&&h>2.5?`<path d="M${x-w/2+2} ${-y-h/2}H${x+w/2-2}" stroke="${tono(c,-.18)}" stroke-width=".5"/>`:''}</g>`}).join(''), apo=apoD(false), apoF=apoD(true);
     // Cinturón de yoga, del agarre a la planta del pie
     const cinta=f.cinta?`<path d="M${f.cinta.map(N).join('L')}" fill="none" stroke="#8d3f33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${f.cinta.map(N).join('L')}" fill="none" stroke="#d9705c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`:'';
-    return `<svg viewBox="${(cx-W/2).toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${op.solo?'':`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0.toFixed(1)}" x2="0" y2="${(y0+H).toFixed(1)}"><stop offset="0" stop-color="${tono(col,.5)}"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>`}${fondo}${suelo}<g stroke-linejoin="round">${f.v?cuello+tronco+l0+l1+b0+b1:b0+l0+cuello+tronco+l1+b1}</g>${cab}${cinta}</svg>` } })();
+    return `<svg viewBox="${(cx-W/2).toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${op.solo?'':`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0.toFixed(1)}" x2="0" y2="${(y0+H).toFixed(1)}"><stop offset="0" stop-color="${tono(col,.5)}"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>`}${fondo}${suelo}${apo}<g stroke-linejoin="round">${f.v?cuello+tronco+l0+l1+b0+b1:b0+l0+cuello+tronco+l1}</g>${cab}${f.v?'':`<g stroke-linejoin="round">${b1}</g>`}${apoF}${cinta}</svg>` } })();
 const figCache=new Map();
 function figura(f,col,op){ const k=(op?.av||avatar)+col+(op?.solo?1:0); let m=figCache.get(f); if(!m)figCache.set(f,m={}); return m[k]||(m[k]=FIG(f,col,op)) }

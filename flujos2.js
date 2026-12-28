@@ -1,0 +1,33 @@
+/* Más flujos dibujados. Un flujo solo aparece si todas sus posturas tienen dibujo;
+   los marcados con corto también valen sin alguna de ellas. app.js los suma a FLUJOS. */
+const FLUJOS_MAS={
+ 'sol-rodillas':{n:'Saludo al sol suave',d:'Con rodillas al suelo y cobra baja',t:90,rep:3,nota:'Cambia de pierna en cada vuelta.',ids:['montana','brazos-arriba','muneca-trapo','zancada-saludo','plancha-rodillas','chaturanga-rodillas','cobra-baja','nino','perro-abajo','zancada-saludo','pinza-pie','brazos-arriba','montana']},
+ 'sol-bloques':{n:'Saludo al sol con bloques',d:'El suelo queda más cerca',t:100,rep:2,nota:'Cambia de pierna en cada vuelta.',ids:['montana','brazos-arriba','media-pinza-bloques','zancada-bloques','perro-abajo','plancha-rodillas','cobra-baja','perro-abajo','zancada-bloques','media-pinza-bloques','brazos-arriba','montana']},
+ 'luna-suave':{n:'Saludo a la luna de rodillas',d:'Fluido y cerca del suelo',t:120,lado:1,ids:['heroe','rodillas-brazos','nino','mesa','zancada-baja','media-apertura','zancada-baja','perro-abajo','nino','heroe']},
+ 'perro-rodilla':{n:'Perro, rodilla y nariz',d:'Centro en movimiento, un lado y luego el otro',t:45,rep:3,lado:1,ids:['perro-tres','plancha-rodilla','perro-tres','plancha-rodilla','perro-abajo']},
+ 'vinyasa-guerrero':{n:'Vinyasa de guerreros',d:'Del perro a los guerreros y vuelta',t:100,lado:1,ids:['perro-tres','plancha-rodilla','zancada-alta','guerrero-2','guerrero-invertido','angulo-lateral','plancha','chaturanga','perro-arriba','perro-abajo']},
+ 'girar-pie':{n:'Girar de pie',d:'De la silla al triángulo girado',t:120,lado:1,ids:['silla-girada','zancada-girada','angulo-girado','triangulo-girado','pinza-pie']},
+ 'girar-suelo':{n:'Girar en el suelo',d:'De la torsión sentada a boca arriba',t:180,lado:1,ids:['sabio','torsion-sentada','torsion-una-pierna','rodillas-pecho']},
+ costados:{n:'Abrir los costados',d:'De pie, de rodillas y con la mano en el suelo',t:120,lado:1,ids:['luna-pie','puerta','media-luna-rodillas','lateral-rodilla','nino']},
+ 'a-cuervo':{n:'Hacia el cuervo',d:'Preparar caderas, muñecas y centro',t:120,ids:['guirnalda','cuclillas-puntillas','barco-flexionado','cuervo','nino']},
+ 'a-cabeza':{n:'Hacia la postura sobre la cabeza',d:'Hombros, centro y mitad del camino',t:150,ids:['delfin','plancha-antebrazos','delfin-pierna','cabeza-recogida','cabeza','nino']},
+ 'a-rueda':{n:'Hacia la rueda',d:'De puente a rueda, con compensación',t:120,ids:['puente','puente-cinturon','puente-pierna','rueda','rodillas-pecho']},
+ 'a-bailarin':{n:'Hacia el bailarín',d:'Muslo, pecho y equilibrio',t:120,lado:1,ids:['rey-arturo','arbol-pecho','bailarin-cinturon','bailarin','pinza-pie']},
+ 'a-espagat':{n:'Hacia la apertura frontal',d:'Ingle e isquios, con bloques',t:180,lado:1,ids:['zancada-bloques','media-apertura-bloques','lagarto-antebrazos','espagat-bloques','perro-abajo']},
+ 'a-paloma':{n:'Hacia la paloma real',d:'Caderas y pecho, poco a poco',t:180,lado:1,ids:['zancada-baja','rey-arturo','paloma','paloma-cinturon','nino']},
+ abdomen:{n:'Abdomen en el suelo',d:'Con bloque y respiración',t:150,ids:['bloque-centro','abdominal','bicicleta','piernas-alternas','rodillas-pecho']},
+ 'pies-tobillos':{n:'Pies y tobillos',d:'Para despertar la base',t:150,ids:['dedos-pies','heroe','puntillas','cuclillas-puntillas','montana']},
+ 'sentadas-ashtanga':{n:'Sentadas de Ashtanga',d:'Pliegues y contrapostura',t:240,ids:['baston','pinza-sentada','plancha-inversa','tres-miembros','cabeza-rodilla','marichi','barco']},
+ 'cierre-ashtanga':{n:'Cierre de Ashtanga',d:'La serie final de invertidas',t:300,ids:['vela','arado','rodillas-orejas','pez','pez-piernas','cabeza','nino','loto']},
+ 'pared-pie':{n:'De pie en la pared',d:'Alinear, fortalecer y abrir',t:200,ids:['montana-pared','silla-pared','pinza-pared','gemelos-pared','cachorro-pared','perro-pared']},
+ 'pared-suelo':{n:'Descanso en la pared',d:'Cadera y piernas, sin esfuerzo',t:480,ids:['cuatro-pared','mariposa-pared','piernas-pared']},
+ 'silla-piernas':{n:'Piernas fuertes en silla',d:'Pies, rodillas y levantarse',t:200,ids:['silla-tobillos','silla-pierna','silla-rodilla','silla-levantarse','silla-isquios']},
+ 'silla-alta':{n:'Hombros y pecho en silla',d:'Para cuello y espalda alta',t:180,ids:['silla-hombros','silla-aguila','silla-extension','silla-torsion','silla-pinza']},
+ 'silla-equilibrio':{n:'Equilibrios con silla',d:'De pie, con el respaldo cerca',t:150,lado:1,ids:['arbol-silla','silla-zancada','bailarin-silla','guerrero-3-silla','silla-perro']},
+ 'rest-silla':{n:'Restaurativa con silla',d:'Frente, piernas y descanso',t:900,ids:['silla-frente','pinza-silla','piernas-silla']},
+ 'rest-costillas':{n:'Costillas y respiración',d:'Abrir el costado, el pecho y soltar',t:900,ids:['lateral-bolster','pez-apoyo','torsion-bolster','nino-apoyo']},
+ 'kun-columna':{corto:1,n:'Columna, Kundalini',d:'Movimiento con respiración, sentada',t:240,ids:['circulos-sentada','ola-sentada','giros-hombros','lateral-sentada','facil']},
+ 'kun-centro':{corto:1,n:'Centro, Kundalini',d:'Esfuerzo corto y descanso',t:210,ids:['estiramiento','rodillas-pecho','piernas-alternas','talones-gluteo','mecer-espalda','descanso-constructivo']},
+ 'kun-raiz':{n:'Piernas y raíz, Kundalini',d:'Cuclillas, rana y arquero',t:180,ids:['cuclillas-brazos','rana','arquero','pinza-pie','montana']},
+ 'kun-corazon':{n:'Corazón y brazos, Kundalini',d:'Brazos, pecho y silencio',t:210,ids:['brazos-v','sentada-brazos','camello-suave','nino','sentada-pecho']}
+};
