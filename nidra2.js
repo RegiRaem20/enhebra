@@ -173,7 +173,7 @@ No hay que mantenerse arriba. [20]
 Si queda algún músculo de guardia, dile que ya ha llegado el relevo. [30]`]);
 pon('app-manta','Quedarse debajo',['Sitio para todas tus edades',`La manta es más grande de lo que parecía. [12]
 Si te apetece, levanta un poco una esquina. [12]
-Quizá se acerque quien fuiste de niña o de niño. [18]
+Quizá se acerque quien fuiste en la infancia. [18]
 Viene en pijama, con los pies fríos. No hace preguntas. [18]
 Hazle sitio. [25]
 Quizá se acerque quien fuiste con quince años, haciendo ver que no necesita nada. [18]
