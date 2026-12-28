@@ -2,9 +2,7 @@
 const FAM = {pie:['De pie','#f3c9b0'],equilibrio:['Equilibrio','#f1d9a4'],rodillas:['De rodillas','#efc3c4'],'boca-abajo':['Boca abajo','#a9d3d3'],sentada:['Sentada','#d3c6e6'],'boca-arriba':['Boca arriba','#b5cbe8'],invertida:['Invertida','#e9b6ac']};
 const AVATARES = {
   luna:{n:'Luna',piel:'#d99a78',pelo:'#3b2a2c',ropa:'#2f6664',top:'#fdf6ee',peinado:'mono'},
-  noa:{n:'Noa',piel:'#8a5640',pelo:'#1f1719',ropa:'#a4506a',top:'#f6d7a8',peinado:'rizo'},
-  leo:{n:'Leo',piel:'#e3ab88',pelo:'#6b4630',ropa:'#46567f',top:'#e4ecec',peinado:'corto'},
-  mar:{n:'Mar',piel:'#ebbd9f',pelo:'#c9c6c8',ropa:'#6f5a8c',top:'#f8e3e0',peinado:'mono'}
+  leo:{n:'Leo',piel:'#e3ab88',pelo:'#6b4630',ropa:'#46567f',top:'#e4ecec',peinado:'corto'}
 };
 let avatar='luna';
 // Posturas vistas de frente o desde arriba (el resto, de perfil mirando hacia delante)
