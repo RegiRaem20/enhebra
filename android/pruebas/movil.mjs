@@ -1,7 +1,7 @@
 // Prueba la APK depurable en un Android conectado por adb, manejando el WebView con el protocolo de Chrome.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-const apk = process.argv[2], PK = 'io.github.regiraem20.enhebra';
+const [apk, nueva] = process.argv.slice(2), PK = 'io.github.regiraem20.enhebra';
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 26 });
 const sh = c => adb('shell', c), espera = ms => new Promise(r => setTimeout(r, ms));
 let fallos = 0;
@@ -14,6 +14,10 @@ const foco = () => (sh('dumpsys window').match(/mCurrentFocus=.*/g) || []).join(
 const focos = [];
 const atras = () => { focos.push(foco()); sh('input keyevent 4'); };
 
+// Los dibujos vienen en paquetes: cuenta los que se ven y los que han caído en la figura de reserva
+const dibujos = nombre => prueba(nombre, async () => { await js(`document.querySelector('[data-v=posturas]').click()`); await espera(500);
+  const cuenta = () => js(`JSON.stringify((()=>{const v=[...document.querySelectorAll('#main svg image[data-h]')];return{total:v.length,vistos:v.filter(i=>i.getAttribute('opacity')==='1'&&(i.getAttribute('href')||'').startsWith('blob:')).length}})())`).then(JSON.parse);
+  const c = await hasta(async () => { const x = await cuenta(); return x.vistos >= 4 && x; }); return { ok: !!c, x: JSON.stringify(c || await cuenta()) }; });
 let ws, n = 0;
 async function abre() {
   sh(`am start -W -n ${PK}/.MainActivity`);
@@ -41,7 +45,7 @@ await prueba('la app abre y carga la web de dentro', async () => { await abre();
 await espera(1500); foto('1-inicio');
 await prueba('la web queda entre las barras del sistema', async () => { const v = await nodo(/class="android.webkit.WebView"/), d = await js('innerHeight*devicePixelRatio'); const x = sh('cat /sdcard/v.xml').match(/<node [^>]*class="android.webkit.WebView"[^>]*>/)[0].match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number), alto = +sh('wm size').match(/x(\d+)/)[1]; return { ok: !!v && x[1] > 0 && x[3] < alto && Math.abs(x[3] - x[1] - d) < 6, x: x + ' de ' + alto }; });
 await prueba('tipografías propias cargadas', () => js(`document.fonts.ready.then(()=>document.fonts.size>0&&[...document.fonts].some(f=>f.status==='loaded'))`));
-await prueba('la actualización consulta la web publicada', async () => { const x = await hasta(() => sh('logcat -d -s Enhebra:I').match(/Enhebra *: .*/)?.[0], 60); return { ok: /Versión nueva preparada/.test(x), x }; });
+await prueba('la actualización consulta la web publicada', async () => { const x = await hasta(() => sh('logcat -d -s Enhebra:I').match(/Enhebra *: .*/)?.[0], 120); return { ok: /Versión nueva preparada/.test(x), x }; });
 await prueba('las secciones abren sin errores', async () => { const x = await js(`(async()=>{const e=[];addEventListener('error',x=>e.push(x.message));for(const b of document.querySelectorAll('#nav button')){b.click();await new Promise(r=>setTimeout(r,400));if(!document.querySelector('#main').innerText.trim())e.push('vacía '+b.dataset.v)}return e.join(';')||'todas'})()`); return { ok: x === 'todas', x }; });
 
 const ejemplo = a => js(`(async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('[data-v=comunidad]').click();await z(500);document.querySelector('#main [data-a=cver]').click();await z(500);document.querySelector('dialog [data-a=${a}]').click();await z(500)})()`);
@@ -62,7 +66,9 @@ await prueba('Recuperar copia lee el archivo elegido', async () => {
 await espera(800); await js(`document.querySelectorAll('dialog[open]').forEach(d=>d.close())`);
 await prueba('las clases siguen tras cerrar la app', async () => { await espera(1500); sh(`am force-stop ${PK}`); await abre(); const x = await js(`localStorage.getItem('enhebra:prueba-apk')`); return { ok: x === '"sigue aquí"', x }; });
 await prueba('al volver a abrir usa la versión publicada', async () => { const web = JSON.stringify(await (await fetch('https://regiraem20.github.io/enhebra/version.json?t=' + Date.now())).json()); const x = await js(`fetch('version.json').then(r=>r.json()).then(JSON.stringify)`); return { ok: x === web, x: Object.keys(JSON.parse(x).files).length + ' archivos' }; });
-await prueba('las clases siguen tras instalar una APK nueva encima', async () => { adb('install', '-r', apk); await abre(); const x = await js(`localStorage.getItem('enhebra:prueba-apk')`); return { ok: x === '"sigue aquí"', x }; });
+await dibujos('los dibujos descargados se ven');
+await prueba('las clases siguen tras instalar una APK nueva encima', async () => { adb('install', '-r', nueva); await abre(); const x = await js(`localStorage.getItem('enhebra:prueba-apk')`); return { ok: x === '"sigue aquí"', x }; });
+await dibujos('los dibujos que lleva la APK se ven');
 await prueba('imprimir abre la ventana de Android con vista previa', async () => { await js('window.print()'); const x = await hasta(() => /printspooler/.test(arriba())); await espera(4000); foto('5-imprimir'); const y = arriba(); atras(); await hasta(() => arriba().includes(PK)); return { ok: !!x, x: y }; });
 await prueba('copiar texto', async () => { await js(`navigator.clipboard.writeText('hola')`); return true; });
 await prueba('la pantalla no se apaga en clase y después sí', async () => { const f = () => /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(sh('dumpsys power'));

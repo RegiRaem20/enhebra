@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Herramientas
@@ -25,11 +26,14 @@ jobs:
           javac -encoding utf8 -cp "$RUNNER_TEMP/json.jar" -d "$RUNNER_TEMP/c" android/java/io/github/regiraem20/enhebra/Contenido.java android/pruebas/PruebaContenido.java
           java -cp "$RUNNER_TEMP/c:$RUNNER_TEMP/json.jar" io.github.regiraem20.enhebra.PruebaContenido
       - name: Construir
-        # Con una web distinta de la publicada, para que la prueba tenga algo que descargar
+        # vieja.apk lleva la web de la APK 1.1, para que tenga algo que descargar; nueva.apk, la actual
         run: |
-          mkdir "$RUNNER_TEMP/web" && git archive HEAD | tar x -C "$RUNNER_TEMP/web" && rm -f "$RUNNER_TEMP/web/version.json"
-          echo '/* anterior */' >> "$RUNNER_TEMP/web/app.css"
-          python3 android/construye.py --web "$RUNNER_TEMP/web" --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" --recursos-jar "$RUNNER_TEMP/recursos.jar" --depurable --salida prueba.apk
+          mkdir "$RUNNER_TEMP/web" && git archive baefd09 | tar x -C "$RUNNER_TEMP/web"
+          echo prueba > "$RUNNER_TEMP/pass"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/k.p12" -storetype PKCS12 -storepass prueba -alias p -keyalg RSA -keysize 2048 -validity 365 -dname CN=Prueba
+          for x in "vieja $RUNNER_TEMP/web" "nueva ."; do set -- $x
+            python3 android/construye.py --web "$2" --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" --recursos-jar "$RUNNER_TEMP/recursos.jar" --clave "$RUNNER_TEMP/k.p12" --pass-file "$RUNNER_TEMP/pass" --depurable --salida $1.apk
+          done
       - name: Probar en un Android virtual
         run: |
           sudo chmod 666 /dev/kvm
@@ -42,7 +46,7 @@ jobs:
           tail -30 emulador.log; adb devices
           [ "$(timeout 10 adb shell getprop sys.boot_completed)" = 1 ]
           sleep 15; adb shell input keyevent 82; mkdir -p fotos
-          node android/pruebas/movil.mjs prueba.apk
+          node android/pruebas/movil.mjs vieja.apk nueva.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: fotos, path: fotos, if-no-files-found: ignore }
