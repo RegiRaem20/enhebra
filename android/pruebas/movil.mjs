@@ -18,7 +18,7 @@ const atras = () => { focos.push(foco()); sh('input keyevent 4'); };
 const dibujos = nombre => prueba(nombre, async () => { await js(`document.querySelector('[data-v=posturas]').click()`); await espera(500);
   // Los dibujos se cargan al acercarse: se baja por la lista y se mira que todo lo que hay en pantalla se vea
   const x = JSON.parse(await js(`(async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms)),todos=()=>[...document.querySelectorAll('#main svg image[data-h]')],r={total:todos().length,vistos:0,mal:[]};
-    for(let k=0;k<6;k++){scrollTo(0,k*2500);let v,m;for(let i=0;i<30;i++){await z(500);v=todos().filter(e=>{const b=e.closest('svg').getBoundingClientRect();return b.width&&b.bottom>0&&b.top<innerHeight});m=v.filter(e=>e.getAttribute('opacity')!=='1'&&e.getAttribute('opacity')!==null||!(e.getAttribute('href')||'').startsWith('blob:'));if(v.length&&!m.length)break}
+    for(let k=0;k<6;k++){scrollTo(0,k*2500);let v,m;for(let i=0;i<30;i++){await z(500);v=todos().filter(e=>{const b=e.closest('svg').getBoundingClientRect();return b.width&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth});m=v.filter(e=>e.getAttribute('opacity')!=='1'&&e.getAttribute('opacity')!==null||!(e.getAttribute('href')||'').startsWith('blob:'));if(v.length&&!m.length)break}
       r.vistos+=v.length;r.mal.push(...m.map(e=>e.dataset.h))}
     r.reserva=r.total-todos().length;scrollTo(0,0);return JSON.stringify(r)})()`)); return { ok: x.vistos >= 12 && !x.mal.length && !x.reserva, x: JSON.stringify(x) }; });
 let ws, n = 0;
