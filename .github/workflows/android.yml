@@ -25,7 +25,11 @@ jobs:
           javac -encoding utf8 -cp "$RUNNER_TEMP/json.jar" -d "$RUNNER_TEMP/c" android/java/io/github/regiraem20/enhebra/Contenido.java android/pruebas/PruebaContenido.java
           java -cp "$RUNNER_TEMP/c:$RUNNER_TEMP/json.jar" io.github.regiraem20.enhebra.PruebaContenido
       - name: Construir
-        run: python3 android/construye.py --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" --recursos-jar "$RUNNER_TEMP/recursos.jar" --depurable --salida prueba.apk
+        # Con una web distinta de la publicada, para que la prueba tenga algo que descargar
+        run: |
+          mkdir "$RUNNER_TEMP/web" && git archive HEAD | tar x -C "$RUNNER_TEMP/web" && rm -f "$RUNNER_TEMP/web/version.json"
+          echo '/* anterior */' >> "$RUNNER_TEMP/web/app.css"
+          python3 android/construye.py --web "$RUNNER_TEMP/web" --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" --recursos-jar "$RUNNER_TEMP/recursos.jar" --depurable --salida prueba.apk
       - name: Probar en un Android virtual
         run: |
           sudo chmod 666 /dev/kvm
