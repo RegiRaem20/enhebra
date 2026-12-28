@@ -34,75 +34,143 @@ Una postura está bien colocada cuando podrías quedarte en ella diez minutos si
 Tómate el tiempo de ajustar. Un pliegue de manta puede cambiarlo todo. [8]
 Afloja la mandíbula. Afloja las manos. [10]
 Que el aire tenga hoy el tamaño que quiera. [15]`};
+// Savasana final en cinco etapas: cuerpo, respiración, mente, sentir y descanso. Las líneas que empiezan por # son el nombre de la etapa y no se leen.
 const SAVASANAS={
-hatha:`Túmbate boca arriba. Separa los pies y deja los brazos a los lados. [8]
-Abrígate si lo necesitas. [6]
-Toma aire y tensa a la vez manos, cara y piernas. Suelta todo de golpe con la exhalación. [10]
-Pesan los pies y las piernas. [8]
-Pesa la pelvis. La espalda se ensancha en el suelo. [8]
-Pesan los brazos, hasta la punta de los dedos. [8]
-La garganta se afloja. La lengua descansa. [8]
-Los ojos se hunden un poco y la frente queda lisa. [8]
-Ya no hay postura que mantener. [5]
+hatha:`# Cuerpo
+Túmbate boca arriba, con los pies separados y los brazos a los lados. Abrígate si lo necesitas. [8]
+Toma aire y tensa a la vez manos, cara y piernas. Suelta todo de golpe al exhalar. [8]
+Pesan los pies, las piernas y la pelvis. [8]
+La espalda se ensancha en el suelo. Pesan los brazos, hasta la punta de los dedos. [8]
+Se aflojan la garganta, la lengua y la frente. [8]
+# Respiración
+Lleva la atención al aire, sin cambiarlo. [6]
+Nota cómo sube y baja el vientre, por sí solo. [8]
+Cada exhalación te deja un poco más cerca del suelo. [10]
+# Mente
+Si llegan pensamientos, déjalos pasar, como quien oye la calle desde casa. [8]
+No hay nada que resolver ahora. [8]
+# Sentir
+Nota lo que ha dejado la práctica: calor, espacio, un cansancio bueno. [10]
+Sea lo que sea, tiene sitio. No hace falta ponerle nombre. [10]
+# Descanso
+Ya no hay postura que mantener ni nada que observar. Descansa. [5]
 [silencio]
-Empieza a oír de nuevo los sonidos de la sala. [8]
-Deja que la próxima inhalación sea un poco más amplia. [8]
-Mueve los dedos, las muñecas y los tobillos. [10]
-Gira hacia un lado y descansa ahí. [12]
-Siéntate despacio, con la cabeza al final. [8]
-Guarda un momento de quietud antes de seguir con el día. [10]`,
-vinyasa:`Deja que el cuerpo se tumbe y que el movimiento se vaya apagando. [8]
-Nota el calor que ha quedado y el pulso en distintos lugares. [10]
+# Regreso
+Empieza a oír de nuevo los sonidos de la sala. [6]
+Deja que la próxima inhalación sea un poco más amplia. [6]
+Mueve los dedos, las muñecas y los tobillos. [8]
+Gira hacia un lado y descansa ahí. [10]
+Siéntate despacio, con la cabeza al final. [8]`,
+vinyasa:`# Cuerpo
+Deja que el cuerpo se tumbe y que el movimiento se vaya apagando. [8]
+Nota el calor que ha quedado y el pulso en distintos lugares. [8]
+Suelta las piernas, que han sostenido tanto. Suelta los brazos y los hombros. [10]
+Afloja la mandíbula y el espacio entre las cejas. [8]
+# Respiración
+La respiración ha marcado el paso toda la clase. Ahora no dirige nada. [8]
+Mira cómo se calma sola, exhalación a exhalación. [10]
 Cada exhalación es una ola que se retira. [10]
-Se lleva el esfuerzo de las piernas. [8]
-Se lleva el de los brazos y los hombros. [8]
-Se lleva también la lista de lo que viene después. [8]
-Queda la orilla, quieta. [6]
+# Mente
+La ola se lleva también la lista de lo que viene después. [8]
+Si la mente quiere repasar la clase, dile que ya está hecha. [8]
+# Sentir
+Quédate con la sensación de fondo: el cuerpo vivo, despierto y quieto a la vez. [10]
+No la juzgues. Solo acompáñala. [10]
+# Descanso
+Queda la orilla, quieta. Descansa en ella. [5]
 [silencio]
-Vuelve a la respiración. Sigue ahí. [8]
-Invita un movimiento pequeño en manos y pies. [10]
-Estira los brazos por encima de la cabeza si te apetece. [8]
+# Regreso
+Vuelve a notar la respiración. Sigue ahí. [6]
+Invita un movimiento pequeño en manos y pies. [8]
+Estira los brazos por encima de la cabeza, si te apetece. [8]
 Rueda hacia un lado y espera una respiración completa. [10]
-Sube a sentarte con calma. [8]
-Lleva contigo el ritmo que te haya sentado bien. [8]`,
-yin:`Sal de la última postura sin prisa y llega a tumbarte como quieras: boca arriba, de lado o con las rodillas apoyadas. [12]
+Sube a sentarte con calma. [8]`,
+yin:`# Cuerpo
+Sal de la última postura sin prisa y túmbate como quieras: boca arriba, de lado o con las rodillas apoyadas. [12]
 No busques una forma correcta. Busca una forma amable. [8]
+Recorre el cuerpo y deja que cada zona que ha trabajado hoy se apoye del todo. [12]
+# Respiración
 Pon una mano en el vientre o en el pecho, si te resulta agradable. [8]
+Nota el vaivén bajo la mano. No hace falta ayudarlo. [10]
+# Mente
+Puedes dejar de cuidar de todo durante unos minutos. [8]
+Lo que quede pendiente seguirá ahí después, y tú habrás descansado. [10]
+# Sentir
 Nota lo que se ha abierto hoy, sin tener que explicarlo. [12]
 Y si algo sigue cerrado, puede seguir así. También tiene sitio. [12]
-El suelo te sostiene igual en los dos casos. [10]
-Puedes dejar de cuidar de todo durante unos minutos. [8]
+# Descanso
+El suelo te sostiene igual en los dos casos. Descansa. [6]
 [silencio]
-Poco a poco, deja que la luz y los sonidos se acerquen. [12]
-Quizá te apetezca bostezar, estirarte o quedarte un poco más. [12]
-Cuando tenga sentido para ti, gira hacia un lado. [12]
-Agradece a tu cuerpo algo concreto que haya hecho hoy. [12]
+# Regreso
+Deja que la respiración se haga un poco más grande. [8]
+Mueve despacio lo que pida moverse. [10]
+Agradece a tu cuerpo algo concreto que haya hecho hoy. [10]
+Gira hacia un lado y quédate un momento. [10]
 Incorpórate con la misma suavidad con la que tratarías a alguien que se despierta. [10]`,
-kundalini:`Túmbate, cierra los ojos y cúbrete. La temperatura baja rápido después del esfuerzo. [10]
+kundalini:`# Cuerpo
+Túmbate, cierra los ojos y cúbrete. La temperatura baja rápido después del esfuerzo. [10]
+Nota el cosquilleo, el calor o la vibración que haya quedado. [10]
+Deja caer el peso de las piernas, de la espalda y de los brazos. [10]
+# Respiración
 No controles la respiración. Ha trabajado mucho y ahora va sola. [10]
-Nota el cosquilleo, el calor o la vibración que haya quedado. [12]
-Recorre la columna desde la base hasta la nuca, como si fuera un camino iluminado. [15]
-Deja que esa luz se reparta por todo el cuerpo. [12]
-Y ahora deja también la imagen. [6]
+Mira cómo se alarga la pausa después de cada exhalación. [10]
+# Mente
+Recorre la columna desde la base hasta la nuca, como un camino iluminado. [12]
+Deja que la mente descanse en esa luz, sin ir a ningún otro sitio. [10]
+# Sentir
+Deja que la luz se reparta por todo el cuerpo y nota cómo te sientes ahora. [12]
+No hay una respuesta correcta. [8]
+# Descanso
+Y ahora deja también la imagen. Solo descansa. [6]
 [silencio]
-Respira más hondo. [8]
-Gira muñecas y tobillos en círculos. [10]
-Frota las palmas de las manos y las plantas de los pies. [10]
-Lleva las rodillas al pecho y balancéate a los lados. [12]
-Siéntate y junta las palmas. Si tu grupo cierra con un canto, hacedlo juntos. [20]`,
-restaurativo:`Quédate con todos los apoyos que quieras. Una manta encima también cuenta. [10]
-Deja que los párpados pesen. [8]
+# Regreso
+Respira más hondo. [6]
+Gira muñecas y tobillos en círculos. [8]
+Frota las palmas de las manos y las plantas de los pies. [8]
+Lleva las rodillas al pecho y balancéate a los lados. [10]
+Siéntate y junta las palmas. Si tu grupo cierra con un canto, hacedlo juntos. [15]`,
+restaurativo:`# Cuerpo
+Quédate con todos los apoyos que quieras. Una manta encima también cuenta. [10]
+Deja que los párpados pesen. Afloja la frente y el entrecejo. [8]
+Afloja la garganta, el pecho y el estómago. [10]
+Afloja la cadera, las rodillas y los pies. [10]
+# Respiración
+Que el aire tenga el tamaño que quiera. [8]
+Nota el pequeño descanso que hay al final de cada exhalación. [10]
+# Mente
 Alguien ha apagado el ruido de fondo. Imagina que esa persona eres tú. [10]
-Afloja la frente. Afloja el entrecejo. [8]
-Afloja la garganta, el pecho, el estómago. [10]
-Afloja la cadera, las rodillas, los pies. [10]
-Si llega el sueño, que llegue. [8]
+Los pensamientos pueden quedarse fuera, esperando. [8]
+# Sentir
+Nota el peso de la manta, la forma del suelo y cómo estás por dentro. [10]
+Trátalo con la amabilidad con la que tratarías a una amiga. [10]
+# Descanso
+Si llega el sueño, que llegue. [6]
 [silencio]
-No hay prisa por volver. [10]
-Nota el peso de la manta y la forma del suelo. [10]
-Mueve solo lo que se quiera mover. [12]
-Gira hacia un lado, dobla las rodillas y usa un brazo de almohada. [15]
+# Regreso
+No hay prisa por volver. [8]
+Mueve solo lo que se quiera mover. [10]
+Gira hacia un lado, dobla las rodillas y usa un brazo de almohada. [12]
 Al sentarte, deja los ojos entornados un rato más. [10]`};
+// Empezar la clase tumbadas: bienvenida y toma de contacto en savasana
+APERTURAS.savasana=`Hoy empezamos en el suelo. Túmbate boca arriba, con los pies separados y los brazos a los lados. [8]
+Si la zona lumbar lo agradece, dobla las rodillas y apoya los pies. [6]
+Antes de movernos, tomamos contacto con cómo llegamos hoy. [6]
+No hay que cambiar nada todavía. Solo mirar. [8]`;
+const TOMA=`# Cuerpo
+Nota los apoyos: talones, piernas, pelvis, espalda, brazos y cabeza. [10]
+Fíjate en qué zonas llegan cansadas o tensas y cuáles están a gusto. [10]
+# Respiración
+Observa la respiración tal como viene: dónde se mueve y a qué ritmo. [10]
+Deja que tres exhalaciones salgan largas, por la nariz. [14]
+# Mente
+Mira cómo llega la mente: rápida, espesa, tranquila. Todo vale. [8]
+Deja fuera de la esterilla lo que no haga falta durante la clase. [8]
+# Sentir
+Pregúntate qué necesitas hoy de la práctica. Quédate con una palabra. [10]
+[silencio]
+# Regreso
+Estira los brazos por encima de la cabeza y alarga todo el cuerpo. [8]
+Abraza las rodillas, rueda hacia un lado y siéntate despacio. [12]`;
 const est_=(o,m,int)=>({est:o,mom:m});
 // Estilo y momento de las secuencias que ya estaban, y su explicación inicial
 const EXTRA=[

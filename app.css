@@ -115,3 +115,6 @@ svg.esp,.pic.esp svg{transform:scaleX(-1)}
 .mini .mf{grid-column:1/-1}.mini .mf .vin{margin-top:6px;--vw:56px}.tira .tf{box-shadow:inset 0 0 0 2.5px var(--main)}
 .hc.hf{grid-column:1/-1;display:grid;grid-template-columns:1fr;padding:0 0 6px}.hf>b{order:-2;margin:9px 0 0 46px}.hf>small{order:-1;margin:0 0 8px 46px}.hf .vin{--vw:calc(var(--hw)*.62);gap:6px}.hf .vin svg{border-radius:10px}.hf>.hn{margin-top:6px}
 .hc.hf.aqui{outline:5px solid var(--main);outline-offset:4px}.hc.hf.aqui svg,.hc.hf.sig svg{outline:0}.hc.hf.sig{outline:3px dashed var(--main);outline-offset:4px}
+
+/* etapas del savasana guiado */
+.etp{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75;margin:10px 0 2px}#play .etp{min-height:1.2em;margin:6px 0 0}.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}.chk input{width:22px;height:22px;flex:none}
