@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="nombre">Enhebra</string>
-  <color name="fondo">#f3f8f7</color>
-  <color name="icono_fondo">#dfe5e2</color>
+  <color name="fondo">#fbf5ec</color>
+  <color name="icono_fondo">#f7e1cd</color>
   <style name="Tema" parent="@android:style/Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@color/fondo</item>
     <item name="android:statusBarColor">@color/fondo</item>
     <item name="android:navigationBarColor">@color/fondo</item>
     <item name="android:windowLightStatusBar">true</item>
-    <item name="android:colorAccent">#2f5c5b</item>
+    <item name="android:colorAccent">#9a4a36</item>
   </style>
 </resources>
