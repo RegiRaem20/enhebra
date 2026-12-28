@@ -13,7 +13,7 @@ button,.btn{min-height:44px;border:0;border-radius:22px;background:var(--soft);p
 .ic svg,#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:9px 14px}textarea{min-height:76px;resize:vertical}
 label{display:block;font-size:14px;font-weight:600;color:var(--dim)}label>*{margin-top:4px;font-size:16px;font-weight:400;color:var(--ink)}
-#nav{position:fixed;inset:auto 10px 12px;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:6px;max-width:560px;margin:auto}
+#nav{position:fixed;inset:auto 10px 12px;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:6px;max-width:560px;margin:auto}
 #nav button{flex-direction:column;gap:2px;font-size:13px;background:none;min-height:54px;color:var(--dim);padding:4px 0;white-space:nowrap;border-radius:20px}#nav [aria-current]{color:var(--main);background:var(--soft)}
 .head{position:relative;isolation:isolate;overflow:hidden;color:var(--hi);padding:34px max(4vw,18px) 0;background:var(--z2)}.head>*:not(.cielo),.wrap{max-width:1120px;margin-inline:auto}
 .cielo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.z1{stop-color:var(--z1)}.z2{stop-color:var(--z2)}.a1{stop-color:var(--a1)}.a2{stop-color:var(--a2)}.sol{fill:var(--sol)}.halo{fill:var(--sol);opacity:.35}.m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}.ref{fill:var(--sol);opacity:.75}
@@ -213,3 +213,7 @@ label select:has(option:checked:not([value=""])):not([data-ord],[data-pdfc]){bor
 #mis .losas{margin-top:14px}.tm{width:108px;height:94px;margin-bottom:7px;display:grid;place-items:center;font:400 40px/1 var(--dis);color:var(--main);background:var(--soft)}#mis .fsel{margin-top:10px}.mg h2{margin:26px 0 0}.mg h2 small{font:600 16px "Nunito Sans",sans-serif;color:var(--dim)}.lado{display:flex;flex-direction:column;gap:4px}.fv{font-size:26px;line-height:1;color:var(--main);background:none}.cl .strip svg{border-radius:10px}.head.cr [data-a=mfav]{margin-top:12px}
 @media(min-width:900px){#mis .losas{flex-wrap:wrap;overflow:visible}.mg,.cols2{max-width:none}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 #mis [aria-pressed=true] .tm{background:none}@media(max-width:899px){.head.p.bajo{padding-bottom:30px}}
+/* Mantras */
+.man p{white-space:pre-line}.man .dv{font-size:23px;line-height:1.6;color:var(--main)}.man .tl{font:400 21px/1.45 var(--dis);margin-top:10px}.man h3{margin:18px 0 4px}#play .cue{white-space:pre-line}
+@media(min-width:900px){.manf{flex-wrap:wrap;overflow:visible}}
+@media(max-width:380px){#nav button{font-size:12px}}
