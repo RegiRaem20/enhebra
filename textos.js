@@ -170,7 +170,7 @@ Pregúntate qué necesitas hoy de la práctica. Quédate con una palabra. [10]
 [silencio]
 # Regreso
 Estira los brazos por encima de la cabeza y alarga todo el cuerpo. [8]
-Abraza las rodillas, rueda hacia un lado y siéntate despacio. [12]`;
+Abraza las rodillas y mécete un poco. Desde aquí empieza a moverse el cuerpo. [12]`;
 const est_=(o,m,int)=>({est:o,mom:m});
 // Estilo y momento de las secuencias que ya estaban, y su explicación inicial
 const EXTRA=[
