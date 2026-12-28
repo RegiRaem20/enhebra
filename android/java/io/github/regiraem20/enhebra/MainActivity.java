@@ -76,7 +76,9 @@ public final class MainActivity extends Activity {
                 if (elegido != null) elegido.onReceiveValue(null);
                 elegido = r;
                 try {
-                    startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), ABRIR);
+                    startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                            // Empieza en la carpeta donde se guardan las copias.
+                            .putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload%2FEnhebra")), ABRIR);
                 } catch (ActivityNotFoundException e) {
                     elegido = null;
                     r.onReceiveValue(null);

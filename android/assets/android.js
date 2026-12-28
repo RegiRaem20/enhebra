@@ -59,12 +59,14 @@
   window.EnhebraApp = {
     voz(id, tipo) { const u = cola.get(id); if (!u) return; if (tipo !== 'start') cola.delete(id); emite(u, tipo, tipo === 'error' ? 'synthesis-failed' : ''); },
     voces(l) { lista = l.map(v => ({ ...v, voiceURI: v.name, default: false })); const e = new Event('voiceschanged'); voz.dispatchEvent(e); voz.onvoiceschanged?.(e); },
-    libre: () => !document.querySelector('dialog[open]') && document.querySelector('#play')?.hidden !== false,
-    /* Botón Atrás: cierra la ventana abierta o sale del modo clase. Devuelve false si no hay nada que cerrar */
+    libre: () => !document.querySelector('dialog[open], #play:not([hidden]), #hoja:not([hidden])'),
+    /* Botón Atrás: cierra la ventana abierta o sale del modo clase. Devuelve false si no hay nada que cerrar.
+       La web puede definir window.ENHEBRA_ATRAS para decidirlo ella sin cambiar la APK */
     atras() {
+      if (window.ENHEBRA_ATRAS) return !!window.ENHEBRA_ATRAS();
       const d = [...document.querySelectorAll('dialog[open]')].pop();
       if (d) { if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close(); return true; }
-      const p = document.querySelector('#play:not([hidden])'), s = p?.querySelector('[data-a="sal"]');
+      const s = document.querySelector('#hoja:not([hidden]) [data-a="hsal"]') || document.querySelector('#play:not([hidden]) [data-a="sal"]');
       if (s) { s.click(); return true; }
       return false;
     }
