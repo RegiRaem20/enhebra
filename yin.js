@@ -21,7 +21,7 @@ Apoya las manos o los antebrazos delante y deja que la espalda se curve. [8]
 [silencio]
 Las piernas no tienen que estar activas. Suelta los muslos y los pies. [8]
 [silencio]
-Si la sensación está detrás de la rodilla, dóblala un poco. La buscamos en el centro del muslo. [10]
+Si la sensación está detrás de la rodilla, dóblala un poco. Búscala en el centro del muslo. [10]
 [silencio]
 Con cada exhalación, deja caer algo más pequeño: la lengua, los dedos, el entrecejo. [12]
 [silencio]
@@ -83,7 +83,7 @@ Escucha la cadera que acaba de trabajar. [8]
 Puede haber hormigueo, calor o nada en especial. Todo vale. [8]
 [silencio]`},
 'esfinge':{t:240,eco:75,sos:`Túmbate boca abajo y apoya los antebrazos, con los codos un poco por delante de los hombros. [8]
-Suelta los glúteos y las piernas. Aquí no empujamos. [8]
+Suelta los glúteos y las piernas. Aquí no hace falta empujar. [8]
 [silencio]
 Nota una presión suave en la zona lumbar, como un masaje lento. Si aprieta demasiado, adelanta los codos. [10]
 [silencio]
@@ -101,7 +101,7 @@ Gira la cabeza hacia el otro lado. [8]
 'oruga':{t:300,eco:60,sos:`Estira las piernas con las rodillas blandas. Un cojín debajo ayuda. [6]
 Deja que la espalda se redondee y que la cabeza cuelgue, o apóyala sobre algo. [8]
 [silencio]
-No buscamos los pies. Buscamos toda la línea de la espalda. [8]
+No busques los pies. Busca toda la línea de la espalda. [8]
 [silencio]
 Recorre la columna de abajo arriba y mira dónde sostiene todavía. [12]
 Ahí mismo, exhala. [8]
@@ -220,4 +220,4 @@ const YIN_SEC={
 'Yin para las caderas':['Una hora larga para caderas y pelvis, con eco después de cada postura.',[['Llegar','facil 120','nino 180'],['Quedarse','mariposa 300','lagarto 210','cisne-dormido 270','libelula 300'],['Recoger','torsion-tumbada 210','savasana 720']]],
 'Yin para la espalda':['Redondear, extender, inclinar y girar, con apoyo y mucho tiempo.',[['Llegar','nino 210'],['Quedarse','esfinge 240','cachorro 180','oruga 300','banana 210','libelula 270'],['Recoger','torsion-tumbada 210','piernas-pared 420','savasana 720']]],
 'Yin de invierno':['Práctica lenta y recogida, para días fríos.',[['Llegar','facil 150','nino 210'],['Quedarse','libelula 360','oruga 300','silla-montar 210','cisne-dormido 270'],['Recoger','torsion-tumbada 180','piernas-pared 480','savasana 780']]]};
-APP_SEC.forEach(x=>{const y=YIN_SEC[x[0]];if(y){x[3]=y[0];x[4]=y[1];x[7]=x[7].replace('Estaremos entre dos y cuatro minutos en cada postura. [6]','Estaremos entre tres y cinco minutos en cada postura, y después haremos una pausa. [6]\nEsa pausa es el eco: el momento de notar lo que la postura ha dejado. [8]')}});
+APP_SEC.forEach(x=>{const y=YIN_SEC[x[0]];if(y){x[3]=y[0];x[4]=y[1];x[7]=x[7].replace('Estarás entre dos y cuatro minutos en cada postura. [6]','Estarás entre tres y cinco minutos en cada postura, y después harás una pausa. [6]\nEsa pausa es el eco: el momento de notar lo que la postura ha dejado. [8]')}});
