@@ -151,6 +151,29 @@ No hay prisa por volver. [8]
 Mueve solo lo que se quiera mover. [10]
 Gira hacia un lado, dobla las rodillas y usa un brazo de almohada. [12]
 Al sentarte, deja los ojos entornados un rato más. [10]`};
+// Descanso final sin bajar al suelo
+SAVASANAS.silla=`# Cuerpo
+Apoya la espalda en el respaldo y los dos pies en el suelo. Las manos descansan sobre los muslos. [10]
+Si la cabeza pesa, cruza los brazos sobre una mesa y apoya la frente. [8]
+Afloja la frente, la mandíbula y la garganta. [8]
+Deja que la silla sostenga la pelvis y las piernas. [10]
+# Respiración
+Que el aire tenga el tamaño que quiera. [8]
+Nota el pequeño descanso que hay al final de cada exhalación. [10]
+# Mente
+Los pensamientos pueden pasar de largo, como gente por la calle. [8]
+No hace falta seguir a ninguno. [10]
+# Sentir
+Nota los pies apoyados, el peso en el asiento y cómo estás por dentro. [10]
+Trátalo con la amabilidad con la que tratarías a alguien a quien quieres. [10]
+# Descanso
+Quédate aquí, sin nada que hacer. [6]
+[silencio]
+# Regreso
+No hay prisa por volver. [8]
+Mueve los dedos de las manos y de los pies. [8]
+Haz una inhalación más grande y estira los brazos, si te apetece. [10]
+Abre los ojos despacio y quédate en la silla un momento antes de levantarte. [10]`;
 // Empezar la clase en el suelo: bienvenida y toma de contacto en savasana
 APERTURAS.savasana=`Hoy empiezas en el suelo. Túmbate boca arriba, con los pies separados y los brazos a los lados. [8]
 Si la zona lumbar lo agradece, dobla las rodillas y apoya los pies. [6]
