@@ -1,0 +1,52 @@
+name: App de Android
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends aapt dalvik-exchange zipalign apksigner
+          curl -sSLf -o "$RUNNER_TEMP/recursos.jar" https://repo1.maven.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
+          curl -sSLf -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" platform-tools emulator "system-images;android-35;google_apis;x86_64" > /dev/null
+      - name: Actualización automática
+        run: |
+          javac -encoding utf8 -cp "$RUNNER_TEMP/json.jar" -d "$RUNNER_TEMP/c" android/java/io/github/regiraem20/enhebra/Contenido.java android/pruebas/PruebaContenido.java
+          java -cp "$RUNNER_TEMP/c:$RUNNER_TEMP/json.jar" io.github.regiraem20.enhebra.PruebaContenido
+      - name: Construir
+        # vieja.apk lleva la web de la APK 1.1, para que tenga algo que descargar; nueva.apk, la actual
+        run: |
+          mkdir "$RUNNER_TEMP/web" && git archive baefd09 | tar x -C "$RUNNER_TEMP/web"
+          echo prueba > "$RUNNER_TEMP/pass"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/k.p12" -storetype PKCS12 -storepass prueba -alias p -keyalg RSA -keysize 2048 -validity 365 -dname CN=Prueba
+          for x in "vieja $RUNNER_TEMP/web" "nueva ."; do set -- $x
+            python3 android/construye.py --web "$2" --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" --recursos-jar "$RUNNER_TEMP/recursos.jar" --clave "$RUNNER_TEMP/k.p12" --pass-file "$RUNNER_TEMP/pass" --depurable --salida $1.apk
+          done
+      - name: Probar en un Android virtual
+        run: |
+          sudo chmod 666 /dev/kvm
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n p -k "system-images;android-35;google_apis;x86_64" -d pixel_6
+          emulator -accel-check || true
+          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -memory 4096 -gpu swiftshader_indirect > emulador.log 2>&1 &
+          for i in $(seq 90); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null)" = 1 ] && break; sleep 5; done
+          tail -30 emulador.log; adb devices
+          [ "$(timeout 10 adb shell getprop sys.boot_completed)" = 1 ]
+          sleep 15; adb shell input keyevent 82; mkdir -p fotos
+          node android/pruebas/movil.mjs vieja.apk nueva.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos, path: fotos, if-no-files-found: ignore }
